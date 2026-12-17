@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluasi Pelatihan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6F4EE;
+      --surface: #FFFFFF;
+      --ink: #18181B;
+      --muted: #57534E;
+      --line: #E2DDD3;
+      --accent: #0F2942;
+      --accent-hover: #1A3D5F;
+      --amber: #B45309;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tab-underline {
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+    }
+    .tab-underline.active {
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .field-input {
+      background: #FAF9F6;
+      border: 1px solid #D6D0C4;
+      color: var(--ink);
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .field-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header Minimalis Berkarakter -->
+  <header class="bg-[#0F2942] text-white border-b border-[#0A1C2E]">
+    <div class="max-w-5xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-9 h-9 rounded-sm bg-white/10 border border-white/20 flex items-center justify-center font-mono font-semibold text-sm tracking-tighter text-amber-300">
+          EV
+        </div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight leading-tight">Portal Evaluasi Pelatihan</h1>
+          <p id="headerSub" class="text-xs text-slate-300/90 mt-0.5">Menghubungkan ke server...</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 bg-white/10 p-1 rounded-sm border border-white/15">
+        <button id="btnModePeserta" onclick="showView('peserta')" class="px-3.5 py-1.5 rounded-sm text-xs font-semibold bg-white text-[#0F2942] transition">
+          Peserta
+        </button>
+        <button id="btnModeAdmin" onclick="showView('adminLogin')" class="px-3.5 py-1.5 rounded-sm text-xs font-semibold text-slate-200 hover:text-white transition">
+          Admin
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast / Notifikasi -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-4 py-3 rounded-sm shadow-lg text-white text-xs font-semibold tracking-wide border"></div>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl w-full mx-auto px-5 py-8 sm:py-10 flex-1">
+
+    <!-- 1. VIEW: IDENTITAS PESERTA (Split Layout Editorial) -->
+    <section id="viewPeserta" class="bg-white border border-[#E2DDD3] grid grid-cols-1 md:grid-cols-12">
+      <!-- Kolom Kiri: Info Pelatihan -->
+      <div class="md:col-span-5 bg-[#FAF8F3] border-b md:border-b-0 md:border-r border-[#E2DDD3] p-7 flex flex-col justify-between">
+        <div>
+          <div id="badgeJenis" class="inline-block font-mono text-[11px] uppercase tracking-widest text-[#B45309] font-semibold mb-3">
+            MEMUAT...
+          </div>
+          <h2 id="judulMata" class="text-2xl font-extrabold text-[#0F2942] leading-snug tracking-tight">
+            Mata Pelatihan
+          </h2>
+          <p class="text-sm text-[#57534E] mt-3 leading-relaxed">
+            Silakan lengkapi identitas Anda secara benar. Waktu pengerjaan akan mulai berjalan begitu Anda menekan tombol mulai.
+          </p>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-[#E2DDD3] grid grid-cols-2 gap-4">
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-widest text-[#78716C]">Durasi</div>
+            <div class="mt-1 flex items-baseline gap-1">
+              <span id="infoWaktu" class="font-mono text-2xl font-semibold text-[#0F2942]">--</span>
+              <span class="text-xs text-[#57534E]">menit</span>
+            </div>
+          </div>
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-widest text-[#78716C]">Status</div>
+            <div class="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span> Siap Diisi
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Form Identitas -->
+      <div class="md:col-span-7 p-7 sm:p-8">
+        <div class="font-mono text-[11px] uppercase tracking-widest text-[#78716C] mb-5">01 / Identitas Peserta</div>
+        <form id="formIdentitas" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-[#18181B] mb-1.5">Nama Lengkap</label>
+            <input type="text" id="pNama" required placeholder="Nama sesuai daftar hadir" class="field-input w-full px-3.5 py-2.5 rounded-sm text-sm">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-[#18181B] mb-1.5">NIP / ID Peserta</label>
+              <input type="text" id="pNip" required placeholder="19900101..." class="field-input w-full px-3.5 py-2.5 rounded-sm text-sm font-mono">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#18181B] mb-1.5">Instansi / Unit Kerja</label>
+              <input type="text" id="pInstansi" required placeholder="Nama unit kerja" class="field-input w-full px-3.5 py-2.5 rounded-sm text-sm">
+            </div>
+          </div>
+          <div class="pt-3">
+            <button type="submit" class="w-full bg-[#0F2942] hover:bg-[#1A3D5F] text-white text-sm font-semibold py-3 rounded-sm transition flex items-center justify-center gap-2">
+              <span>Mulai Pengerjaan</span>
+              <span class="font-mono">&rarr;</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. VIEW: UJIAN (RENDER HTML SOAL) -->
+    <section id="viewUjian" class="hidden">
+      <div class="sticky top-0 z-20 bg-[#0F2942] text-white px-5 py-3 mb-4 flex flex-wrap items-center justify-between gap-3 border border-[#0A1C2E]">
+        <div class="flex items-center gap-3 text-xs sm:text-sm">
+          <span class="font-mono text-amber-300 uppercase tracking-wider text-[11px]">Peserta</span>
+          <strong id="ujianNama" class="font-semibold text-white">-</strong>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="font-mono text-sm font-semibold bg-white/10 border border-white/20 px-3 py-1 rounded-sm text-amber-300">
+            <span id="timerDisplay">00:00</span>
+          </div>
+          <button onclick="selesaikanUjian()" class="bg-[#B45309] hover:bg-[#92400E] text-white text-xs font-semibold px-4 py-1.5 rounded-sm transition">
+            Selesai &amp; Kirim
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-[#E2DDD3] overflow-hidden">
+        <iframe id="soalFrame" class="w-full min-h-[580px] border-0" sandbox="allow-scripts allow-forms allow-same-origin"></iframe>
+      </div>
+    </section>
+
+    <!-- 3. VIEW: HASIL -->
+    <section id="viewHasil" class="hidden bg-white border border-[#E2DDD3] p-8 sm:p-10 max-w-md mx-auto">
+      <div class="font-mono text-[11px] uppercase tracking-widest text-emerald-700 font-semibold mb-2">
+        &#10003; Terekam di Sistem
+      </div>
+      <h2 class="text-2xl font-extrabold text-[#0F2942] tracking-tight">Evaluasi Selesai</h2>
+      <p class="text-sm text-[#57534E] mt-1.5 leading-relaxed">
+        Terima kasih atas partisipasi Anda. Hasil evaluasi telah otomatis tersimpan ke rekap panitia.
+      </p>
+
+      <div class="mt-7 py-6 border-y border-[#E2DDD3] flex items-end justify-between">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-[#78716C]">Skor Akhir</div>
+          <div id="hasilSkor" class="font-mono text-5xl font-semibold text-[#0F2942] mt-1 leading-none">0</div>
+        </div>
+        <div id="hasilDetail" class="font-mono text-xs text-[#57534E] text-right">
+          Benar: 0 / 0
+        </div>
+      </div>
+
+      <button onclick="location.reload()" class="mt-7 w-full border border-[#0F2942] text-[#0F2942] hover:bg-[#0F2942] hover:text-white text-sm font-semibold py-2.5 rounded-sm transition">
+        Kembali ke Halaman Utama
+      </button>
+    </section>
+
+    <!-- 4. VIEW: LOGIN ADMIN -->
+    <section id="viewAdminLogin" class="hidden bg-white border border-[#E2DDD3] p-7 sm:p-8 max-w-sm mx-auto">
+      <div class="font-mono text-[11px] uppercase tracking-widest text-[#78716C] mb-2">Akses Terbatas</div>
+      <h2 class="text-xl font-extrabold text-[#0F2942] tracking-tight">Panel Administrator</h2>
+      <p class="text-xs text-[#57534E] mt-1 mb-6 leading-relaxed">
+        Masukkan kata sandi untuk mengatur jenis pelatihan, mengunggah kode soal HTML, dan mengunduh nilai.
+      </p>
+      <form id="formLoginAdmin" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-[#18181B] mb-1.5">Kata Sandi</label>
+          <input type="password" id="adminPassInput" required placeholder="••••••••" class="field-input w-full px-3.5 py-2.5 rounded-sm text-sm font-mono">
+        </div>
+        <button type="submit" class="w-full bg-[#0F2942] hover:bg-[#1A3D5F] text-white text-sm font-semibold py-2.5 rounded-sm transition">
+          Masuk
+        </button>
+      </form>
+    </section>
+
+    <!-- 5. VIEW: DASHBOARD ADMIN -->
+    <section id="viewAdmin" class="hidden space-y-6">
+      <!-- Tab Navigasi Model Underline -->
+      <div class="border-b border-[#D6D0C4] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-6">
+          <button onclick="switchAdminTab('pengaturan')" id="tabPengaturan" class="tab-underline active pb-3 text-sm transition">
+            Pengaturan Pelatihan
+          </button>
+          <button onclick="switchAdminTab('soal')" id="tabSoal" class="tab-underline pb-3 text-sm transition">
+            Kode Soal HTML
+          </button>
+          <button onclick="switchAdminTab('nilai')" id="tabNilai" class="tab-underline pb-3 text-sm transition">
+            Rekap Nilai
+          </button>
+        </div>
+        <button onclick="logoutAdmin()" class="pb-3 text-xs font-mono uppercase tracking-wider text-red-700 hover:underline">
+          Keluar
+        </button>
+      </div>
+
+      <!-- TAB 1: PENGATURAN -->
+      <div id="panelPengaturan" class="bg-white border border-[#E2DDD3] p-7">
+        <h3 class="text-base font-bold text-[#0F2942] mb-1">Informasi Pelatihan</h3>
+        <p class="text-xs text-[#57534E] mb-6">Perubahan akan langsung tampil pada halaman depan peserta.</p>
+        <form id="formPengaturan" class="space-y-4 max-w-lg">
+          <div>
+            <label class="block text-xs font-semibold text-[#18181B] mb-1.5">Jenis Pelatihan</label>
+            <input type="text" id="cfgJenis" required class="field-input w-full px-3.5 py-2.5 rounded-sm text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#18181B] mb-1.5">Mata Pelatihan</label>
+            <input type="text" id="cfgMata" required class="field-input w-full px-3.5 py-2.5 rounded-sm text-sm">
+          </div>
+          <div class="max-w-[180px]">
+            <label class="block text-xs font-semibold text-[#18181B] mb-1.5">Durasi (Menit)</label>
+            <input type="number" id="cfgWaktu" min="1" required class="field-input w-full px-3.5 py-2.5 rounded-sm text-sm font-mono">
+          </div>
+          <div class="pt-2">
+            <button type="submit" class="bg-[#0F2942] hover:bg-[#1A3D5F] text-white text-sm font-semibold px-6 py-2.5 rounded-sm transition">
+              Simpan Perubahan
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 2: UPLOAD / PASTE KODE HTML SOAL -->
+      <div id="panelSoal" class="hidden bg-white border border-[#E2DDD3] p-7 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[#E2DDD3] pb-4">
+          <div>
+            <h3 class="text-base font-bold text-[#0F2942]">Sumber Soal (HTML)</h3>
+            <p class="text-xs text-[#57534E] mt-0.5">Unggah file <code class="font-mono bg-[#F6F4EE] px-1">.html</code> atau tempel kode langsung ke editor.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="cursor-pointer bg-[#B45309] hover:bg-[#92400E] text-white text-xs font-semibold px-4 py-2 rounded-sm transition">
+              Upload .HTML
+              <input type="file" id="fileHtmlInput" accept=".html,.htm" class="hidden" onchange="handleFileUpload(event)">
+            </label>
+            <button type="button" onclick="isiTemplateSoal()" class="border border-[#D6D0C4] hover:border-[#0F2942] text-[#18181B] text-xs font-semibold px-3.5 py-2 rounded-sm transition">
+              Muat Contoh Template
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-[#FAF8F3] border-l-2 border-[#B45309] px-4 py-3 text-xs text-[#57534E] leading-relaxed">
+          Agar skor otomatis tercatat ke Google Sheets, panggil fungsi ini saat tombol kirim di soal HTML ditekan:
+          <code class="block font-mono text-[11px] text-[#0F2942] mt-1">window.parent.postMessage({ type: 'SUBMIT_EVALUASI', skor: 80, benar: 4, totalSoal: 5 }, '*');</code>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-semibold text-[#18181B]">Editor Kode</label>
+            <span class="font-mono text-[11px] text-[#78716C]"><span id="charCount">0</span> / 49.000 karakter</span>
+          </div>
+          <textarea id="htmlSoalEditor" rows="13" placeholder="Tempel kode HTML soal di sini..." class="w-full font-mono text-xs leading-relaxed p-4 rounded-sm border border-[#1E293B] bg-[#0F172A] text-[#E2E8F0] focus:outline-none focus:border-[#B45309]"></textarea>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button onclick="simpanHtmlSoal()" class="bg-[#0F2942] hover:bg-[#1A3D5F] text-white text-sm font-semibold px-6 py-2.5 rounded-sm transition">
+            Simpan &amp; Aktifkan Soal
+          </button>
+          <button onclick="previewHtmlSoal()" class="border border-[#D6D0C4] hover:border-[#0F2942] text-[#18181B] text-sm font-semibold px-5 py-2.5 rounded-sm transition">
+            Pratinjau
+          </button>
+        </div>
+
+        <div id="previewContainer" class="hidden mt-4 border border-[#D6D0C4]">
+          <div class="bg-[#FAF8F3] px-4 py-2 text-xs font-mono text-[#57534E] flex justify-between items-center border-b border-[#D6D0C4]">
+            <span>PRATINJAU SOAL</span>
+            <button onclick="document.getElementById('previewContainer').classList.add('hidden')" class="text-red-700 font-semibold">TUTUP</button>
+          </div>
+          <iframe id="previewFrame" class="w-full h-[420px] border-0 bg-white" sandbox="allow-scripts allow-forms allow-same-origin"></iframe>
+        </div>
+      </div>
+
+      <!-- TAB 3: NILAI PESERTA -->
+      <div id="panelNilai" class="hidden bg-white border border-[#E2DDD3] p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-base font-bold text-[#0F2942]">Rekap Nilai Peserta</h3>
+            <p class="text-xs text-[#57534E] mt-0.5">Data diambil langsung dari Google Sheets.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="loadNilai()" class="border border-[#D6D0C4] hover:border-[#0F2942] text-[#18181B] text-xs font-semibold px-4 py-2 rounded-sm transition">
+              Muat Ulang
+            </button>
+            <button onclick="downloadCSV()" class="bg-[#0F2942] hover:bg-[#1A3D5F] text-white text-xs font-semibold px-4 py-2 rounded-sm transition">
+              Download CSV
+            </button>
+          </div>
+        </div>
+        <div class="overflow-x-auto border border-[#E2DDD3]">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-[#FAF8F3] border-b border-[#E2DDD3] font-mono text-[11px] uppercase tracking-wider text-[#57534E]">
+                <th class="p-3.5">Waktu</th>
+                <th class="p-3.5">Nama</th>
+                <th class="p-3.5">NIP</th>
+                <th class="p-3.5">Instansi</th>
+                <th class="p-3.5 text-right">Skor</th>
+                <th class="p-3.5 text-right">Benar/Total</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyNilai" class="divide-y divide-[#E2DDD3]">
+              <tr><td colspan="6" class="p-6 text-center text-xs text-[#78716C]">Klik "Muat Ulang" untuk menampilkan data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#E2DDD3] py-5 text-center text-xs text-[#78716C] font-mono">
+    Evaluasi Pelatihan &bull; Hybrid GAS + GitHub Pages
+  </footer>
+
+  <script>
+    // =========================================================================
+    // GANTI URL DI BAWAH DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
+    // =========================================================================
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbyRcWdYRxpHl5y8cALqvUM7TZMdFGkimpOh5RHXTevNv3N-r-7EXLKXGjdpO2H7YteJ/exec';
+
+    let appState = {
+      pengaturan: { jenis_pelatihan: '-', mata_pelatihan: '-', waktu_menit: 15 },
+      html_soal: '',
+      peserta: { nama: '', nip: '', instansi: '' },
+      adminPass: '',
+      nilaiData: [],
+      timerInterval: null,
+      sisaDetik: 0
+    };
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `fixed bottom-6 right-6 z-50 px-4 py-3 rounded-sm shadow-lg text-white text-xs font-semibold tracking-wide border ${isError ? 'bg-red-800 border-red-900' : 'bg-[#0F2942] border-[#0A1C2E]'}`;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3500);
+    }
+
+    function showView(name) {
+      ['viewPeserta', 'viewUjian', 'viewHasil', 'viewAdminLogin', 'viewAdmin'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      const map = {
+        peserta: 'viewPeserta',
+        ujian: 'viewUjian',
+        hasil: 'viewHasil',
+        adminLogin: 'viewAdminLogin',
+        admin: 'viewAdmin'
+      };
+      if (map[name]) document.getElementById(map[name]).classList.remove('hidden');
+
+      // Update active state di header nav
+      const btnPeserta = document.getElementById('btnModePeserta');
+      const btnAdmin = document.getElementById('btnModeAdmin');
+      const isAdminView = (name === 'adminLogin' || name === 'admin');
+      btnPeserta.className = !isAdminView
+        ? 'px-3.5 py-1.5 rounded-sm text-xs font-semibold bg-white text-[#0F2942] transition'
+        : 'px-3.5 py-1.5 rounded-sm text-xs font-semibold text-slate-200 hover:text-white transition';
+      btnAdmin.className = isAdminView
+        ? 'px-3.5 py-1.5 rounded-sm text-xs font-semibold bg-white text-[#0F2942] transition'
+        : 'px-3.5 py-1.5 rounded-sm text-xs font-semibold text-slate-200 hover:text-white transition';
+    }
+
+    async function callGAS(payload) {
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    async function initApp() {
+      try {
+        const res = await fetch(`${GAS_URL}?action=getInitData`);
+        const json = await res.json();
+        if (json.status === 'success') {
+          appState.pengaturan = json.pengaturan;
+          appState.html_soal = json.html_soal || '';
+          document.getElementById('headerSub').textContent = `${json.pengaturan.jenis_pelatihan} — ${json.pengaturan.mata_pelatihan}`;
+          document.getElementById('badgeJenis').textContent = json.pengaturan.jenis_pelatihan;
+          document.getElementById('judulMata').textContent = json.pengaturan.mata_pelatihan;
+          document.getElementById('infoWaktu').textContent = json.pengaturan.waktu_menit;
+        }
+      } catch (e) {
+        document.getElementById('headerSub').textContent = 'URL Web App GAS belum dikonfigurasi.';
+        document.getElementById('badgeJenis').textContent = 'PERHATIAN';
+      }
+    }
+
+    document.getElementById('formIdentitas').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!appState.html_soal.trim()) {
+        showToast('Soal HTML belum diunggah oleh Admin.', true);
+        return;
+      }
+      appState.peserta = {
+        nama: document.getElementById('pNama').value.trim(),
+        nip: document.getElementById('pNip').value.trim(),
+        instansi: document.getElementById('pInstansi').value.trim()
+      };
+      document.getElementById('ujianNama').textContent = appState.peserta.nama;
+      document.getElementById('soalFrame').srcdoc = appState.html_soal;
+
+      appState.sisaDetik = (Number(appState.pengaturan.waktu_menit) || 15) * 60;
+      updateTimerDisplay();
+      clearInterval(appState.timerInterval);
+      appState.timerInterval = setInterval(() => {
+        appState.sisaDetik--;
+        updateTimerDisplay();
+        if (appState.sisaDetik <= 0) {
+          clearInterval(appState.timerInterval);
+          selesaikanUjian();
+        }
+      }, 1000);
+
+      showView('ujian');
+    });
+
+    function updateTimerDisplay() {
+      const m = Math.floor(Math.max(0, appState.sisaDetik) / 60).toString().padStart(2, '0');
+      const s = (Math.max(0, appState.sisaDetik) % 60).toString().padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    window.addEventListener('message', (event) => {
+      if (event.data && event.data.type === 'SUBMIT_EVALUASI') {
+        kirimNilaiKeGAS(event.data.skor, event.data.benar, event.data.totalSoal);
+      }
+    });
+
+    function selesaikanUjian() {
+      const frame = document.getElementById('soalFrame');
+      frame.contentWindow.postMessage({ type: 'REQUEST_SUBMIT' }, '*');
+    }
+
+    async function kirimNilaiKeGAS(skor = 0, benar = 0, totalSoal = 0) {
+      clearInterval(appState.timerInterval);
+      try {
+        const json = await callGAS({
+          action: 'submitJawaban',
+          nama: appState.peserta.nama,
+          nip: appState.peserta.nip,
+          instansi: appState.peserta.instansi,
+          skor: skor,
+          benar: benar,
+          totalSoal: totalSoal
+        });
+        if (json.status === 'success') {
+          document.getElementById('hasilSkor').textContent = skor;
+          document.getElementById('hasilDetail').textContent = `Benar: ${benar} / ${totalSoal}`;
+          showView('hasil');
+        } else {
+          showToast(json.message || 'Gagal menyimpan nilai.', true);
+        }
+      } catch (e) {
+        showToast('Terjadi kesalahan koneksi saat menyimpan nilai.', true);
+      }
+    }
+
+    // ===================== ADMIN =====================
+    document.getElementById('formLoginAdmin').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pass = document.getElementById('adminPassInput').value;
+      try {
+        const json = await callGAS({ action: 'loginAdmin', password: pass });
+        if (json.status === 'success') {
+          appState.adminPass = pass;
+          document.getElementById('cfgJenis').value = json.pengaturan.jenis_pelatihan;
+          document.getElementById('cfgMata').value = json.pengaturan.mata_pelatihan;
+          document.getElementById('cfgWaktu').value = json.pengaturan.waktu_menit;
+          document.getElementById('htmlSoalEditor').value = json.html_soal || '';
+          updateCharCount();
+          showView('admin');
+          showToast('Berhasil masuk ke panel admin.');
+        } else {
+          showToast(json.message || 'Kata sandi salah.', true);
+        }
+      } catch (err) {
+        showToast('Gagal terhubung ke server GAS.', true);
+      }
+    });
+
+    function logoutAdmin() {
+      appState.adminPass = '';
+      showView('peserta');
+    }
+
+    function switchAdminTab(tab) {
+      const panels = { pengaturan: 'panelPengaturan', soal: 'panelSoal', nilai: 'panelNilai' };
+      const btns = { pengaturan: 'tabPengaturan', soal: 'tabSoal', nilai: 'tabNilai' };
+      Object.keys(panels).forEach(k => {
+        document.getElementById(panels[k]).classList.toggle('hidden', k !== tab);
+        document.getElementById(btns[k]).classList.toggle('active', k === tab);
+      });
+      if (tab === 'nilai') loadNilai();
+    }
+
+    document.getElementById('formPengaturan').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const json = await callGAS({
+        action: 'savePengaturan',
+        password: appState.adminPass,
+        jenis_pelatihan: document.getElementById('cfgJenis').value.trim(),
+        mata_pelatihan: document.getElementById('cfgMata').value.trim(),
+        waktu_menit: Number(document.getElementById('cfgWaktu').value)
+      });
+      if (json.status === 'success') {
+        showToast(json.message);
+        initApp();
+      } else {
+        showToast(json.message, true);
+      }
+    });
+
+    const editorEl = document.getElementById('htmlSoalEditor');
+    editorEl.addEventListener('input', updateCharCount);
+    function updateCharCount() {
+      document.getElementById('charCount').textContent = editorEl.value.length.toLocaleString('id-ID');
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        editorEl.value = e.target.result;
+        updateCharCount();
+        showToast(`File "${file.name}" dimuat. Klik Simpan & Aktifkan.`);
+      };
+      reader.readAsText(file);
+    }
+
+    function previewHtmlSoal() {
+      document.getElementById('previewFrame').srcdoc = editorEl.value;
+      document.getElementById('previewContainer').classList.remove('hidden');
+    }
+
+    async function simpanHtmlSoal() {
+      const json = await callGAS({
+        action: 'saveHtmlSoal',
+        password: appState.adminPass,
+        html_soal: editorEl.value
+      });
+      if (json.status === 'success') {
+        appState.html_soal = editorEl.value;
+        showToast(json.message);
+      } else {
+        showToast(json.message, true);
+      }
+    }
+
+    function isiTemplateSoal() {
+      editorEl.value = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: sans-serif; padding: 24px; background: #fff; color: #18181b; line-height: 1.5; }
+    .soal { border-bottom: 1px solid #e2ddd3; padding: 18px 0; }
+    label { display: block; padding: 7px 10px; cursor: pointer; margin-top: 4px; border: 1px solid transparent; }
+    label:hover { background: #f6f4ee; border-color: #e2ddd3; }
+    button { margin-top: 20px; background: #0f2942; color: #fff; border: none; padding: 11px 22px; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <form id="quizForm">
+    <div class="soal">
+      <p><strong>1.</strong> Apa fungsi utama Google Apps Script?</p>
+      <label><input type="radio" name="q1" value="A"> Membuat spreadsheet manual</label>
+      <label><input type="radio" name="q1" value="B"> Mengotomatisasi dan membangun web app terhubung Google Workspace</label>
+      <label><input type="radio" name="q1" value="C"> Mengedit foto</label>
+    </div>
+    <div class="soal">
+      <p><strong>2.</strong> Layanan gratis untuk hosting halaman HTML statis dari repositori GitHub adalah?</p>
+      <label><input type="radio" name="q2" value="A"> GitHub Pages</label>
+      <label><input type="radio" name="q2" value="B"> Google Drive</label>
+      <label><input type="radio" name="q2" value="C"> Notepad</label>
+    </div>
+    <button type="button" onclick="hitungDanKirim()">Kirim Jawaban</button>
+  </form>
+
+  <script>
+    const kunci = { q1: 'B', q2: 'A' };
+    function hitungDanKirim() {
+      const total = Object.keys(kunci).length;
+      let benar = 0;
+      for (const k in kunci) {
+        const pilih = document.querySelector('input[name="' + k + '"]:checked');
+        if (pilih && pilih.value === kunci[k]) benar++;
+      }
+      const skor = Math.round((benar / total) * 100);
+      window.parent.postMessage({ type: 'SUBMIT_EVALUASI', skor, benar, totalSoal: total }, '*');
+    }
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'REQUEST_SUBMIT') hitungDanKirim();
+    });
+  <\/script>
+</body>
+</html>`;
+      updateCharCount();
+      showToast('Contoh template soal HTML dimuat.');
+    }
+
+    async function loadNilai() {
+      const tbody = document.getElementById('tbodyNilai');
+      tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-xs text-[#78716C]">Memuat data...</td></tr>';
+      const json = await callGAS({ action: 'getNilai', password: appState.adminPass });
+      if (json.status === 'success') {
+        appState.nilaiData = json.data;
+        if (!json.data.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-xs text-[#78716C]">Belum ada data nilai.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = json.data.map(r => `
+          <tr class="hover:bg-[#FAF8F3]">
+            <td class="p-3.5 whitespace-nowrap font-mono text-xs text-[#57534E]">${r.timestamp}</td>
+            <td class="p-3.5 font-semibold text-[#18181B]">${r.nama}</td>
+            <td class="p-3.5 font-mono text-xs text-[#57534E]">${r.nip}</td>
+            <td class="p-3.5 text-xs text-[#57534E]">${r.instansi}</td>
+            <td class="p-3.5 font-mono font-semibold text-[#0F2942] text-right">${r.skor}</td>
+            <td class="p-3.5 font-mono text-xs text-[#57534E] text-right">${r.benar}/${r.total}</td>
+          </tr>
+        `).join('');
+      } else {
+        showToast(json.message, true);
+      }
+    }
+
+    function downloadCSV() {
+      if (!appState.nilaiData.length) {
+        showToast('Tidak ada data nilai untuk diunduh.', true);
+        return;
+      }
+      const headers = ['Waktu', 'Nama', 'NIP', 'Instansi', 'Jenis Pelatihan', 'Mata Pelatihan', 'Skor', 'Benar', 'Total Soal'];
+      const rows = appState.nilaiData.map(r => [
+        r.timestamp, r.nama, `'${r.nip}`, r.instansi, r.jenis, r.mata, r.skor, r.benar, r.total
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Rekap_Nilai_Evaluasi_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
