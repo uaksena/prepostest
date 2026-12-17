@@ -3,679 +3,1098 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Evaluasi Pelatihan</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Evaluasi Pretest & Posttest — Pelatihan KBC Mapel</title>
   <style>
     :root {
-      --paper: #F6F4EE;
-      --surface: #FFFFFF;
-      --ink: #18181B;
-      --muted: #57534E;
-      --line: #E2DDD3;
-      --accent: #0F2942;
-      --accent-hover: #1A3D5F;
-      --amber: #B45309;
+      --navy: #0f2447;
+      --navy-light: #1b3a6b;
+      --gold: #c9982b;
+      --gold-soft: #fdf6e7;
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dbe2ec;
+      --success-bg: #ecfdf5;
+      --success-bd: #10b981;
+      --danger-bg: #fef2f2;
+      --danger-bd: #ef4444;
     }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--paper);
-      color: var(--ink);
-      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
     }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
-    .tab-underline {
-      border-bottom: 2px solid transparent;
-      color: var(--muted);
+
+    .header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 22px 20px;
+      border-bottom: 4px solid var(--gold);
     }
-    .tab-underline.active {
-      border-bottom-color: var(--accent);
-      color: var(--accent);
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(201, 152, 43, 0.2);
+      border: 1px solid var(--gold);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
       font-weight: 700;
     }
-    .field-input {
-      background: #FAF9F6;
-      border: 1px solid #D6D0C4;
-      color: var(--ink);
-      transition: border-color 0.15s, background-color 0.15s;
+
+    .header p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #e2e8f0;
     }
-    .field-input:focus {
+
+    .container {
+      max-width: 1140px;
+      margin: 20px auto 48px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 36, 71, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      border-bottom: 2px solid var(--gold-soft);
+      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--navy);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .field input:focus,
+    .field select:focus {
       outline: none;
-      background: #FFFFFF;
-      border-color: var(--accent);
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- Header Minimalis Berkarakter -->
-  <header class="bg-[#0F2942] text-white border-b border-[#0A1C2E]">
-    <div class="max-w-5xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5">
-        <div class="w-9 h-9 rounded-sm bg-white/10 border border-white/20 flex items-center justify-center font-mono font-semibold text-sm tracking-tighter text-amber-300">
-          EV
-        </div>
-        <div>
-          <h1 class="text-base font-bold tracking-tight leading-tight">Portal Evaluasi Pelatihan</h1>
-          <p id="headerSub" class="text-xs text-slate-300/90 mt-0.5">Menghubungkan ke server...</p>
-        </div>
-      </div>
-
-      <nav class="flex items-center gap-1 bg-white/10 p-1 rounded-sm border border-white/15">
-        <button id="btnModePeserta" onclick="showView('peserta')" class="px-3.5 py-1.5 rounded-sm text-xs font-semibold bg-white text-[#0F2942] transition">
-          Peserta
-        </button>
-        <button id="btnModeAdmin" onclick="showView('adminLogin')" class="px-3.5 py-1.5 rounded-sm text-xs font-semibold text-slate-200 hover:text-white transition">
-          Admin
-        </button>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Toast / Notifikasi -->
-  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-4 py-3 rounded-sm shadow-lg text-white text-xs font-semibold tracking-wide border"></div>
-
-  <!-- Main Content -->
-  <main class="max-w-5xl w-full mx-auto px-5 py-8 sm:py-10 flex-1">
-
-    <!-- 1. VIEW: IDENTITAS PESERTA (Split Layout Editorial) -->
-    <section id="viewPeserta" class="bg-white border border-[#E2DDD3] grid grid-cols-1 md:grid-cols-12">
-      <!-- Kolom Kiri: Info Pelatihan -->
-      <div class="md:col-span-5 bg-[#FAF8F3] border-b md:border-b-0 md:border-r border-[#E2DDD3] p-7 flex flex-col justify-between">
-        <div>
-          <div id="badgeJenis" class="inline-block font-mono text-[11px] uppercase tracking-widest text-[#B45309] font-semibold mb-3">
-            MEMUAT...
-          </div>
-          <h2 id="judulMata" class="text-2xl font-extrabold text-[#0F2942] leading-snug tracking-tight">
-            Mata Pelatihan
-          </h2>
-          <p class="text-sm text-[#57534E] mt-3 leading-relaxed">
-            Silakan lengkapi identitas Anda secara benar. Waktu pengerjaan akan mulai berjalan begitu Anda menekan tombol mulai.
-          </p>
-        </div>
-
-        <div class="mt-8 pt-6 border-t border-[#E2DDD3] grid grid-cols-2 gap-4">
-          <div>
-            <div class="font-mono text-[10px] uppercase tracking-widest text-[#78716C]">Durasi</div>
-            <div class="mt-1 flex items-baseline gap-1">
-              <span id="infoWaktu" class="font-mono text-2xl font-semibold text-[#0F2942]">--</span>
-              <span class="text-xs text-[#57534E]">menit</span>
-            </div>
-          </div>
-          <div>
-            <div class="font-mono text-[10px] uppercase tracking-widest text-[#78716C]">Status</div>
-            <div class="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
-              <span class="w-2 h-2 rounded-full bg-emerald-600"></span> Siap Diisi
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Kolom Kanan: Form Identitas -->
-      <div class="md:col-span-7 p-7 sm:p-8">
-        <div class="font-mono text-[11px] uppercase tracking-widest text-[#78716C] mb-5">01 / Identitas Peserta</div>
-        <form id="formIdentitas" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold text-[#18181B] mb-1.5">Nama Lengkap</label>
-            <input type="text" id="pNama" required placeholder="Nama sesuai daftar hadir" class="field-input w-full px-3.5 py-2.5 rounded-sm text-sm">
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-semibold text-[#18181B] mb-1.5">NIP / ID Peserta</label>
-              <input type="text" id="pNip" required placeholder="19900101..." class="field-input w-full px-3.5 py-2.5 rounded-sm text-sm font-mono">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-[#18181B] mb-1.5">Instansi / Unit Kerja</label>
-              <input type="text" id="pInstansi" required placeholder="Nama unit kerja" class="field-input w-full px-3.5 py-2.5 rounded-sm text-sm">
-            </div>
-          </div>
-          <div class="pt-3">
-            <button type="submit" class="w-full bg-[#0F2942] hover:bg-[#1A3D5F] text-white text-sm font-semibold py-3 rounded-sm transition flex items-center justify-center gap-2">
-              <span>Mulai Pengerjaan</span>
-              <span class="font-mono">&rarr;</span>
-            </button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- 2. VIEW: UJIAN (RENDER HTML SOAL) -->
-    <section id="viewUjian" class="hidden">
-      <div class="sticky top-0 z-20 bg-[#0F2942] text-white px-5 py-3 mb-4 flex flex-wrap items-center justify-between gap-3 border border-[#0A1C2E]">
-        <div class="flex items-center gap-3 text-xs sm:text-sm">
-          <span class="font-mono text-amber-300 uppercase tracking-wider text-[11px]">Peserta</span>
-          <strong id="ujianNama" class="font-semibold text-white">-</strong>
-        </div>
-        <div class="flex items-center gap-3">
-          <div class="font-mono text-sm font-semibold bg-white/10 border border-white/20 px-3 py-1 rounded-sm text-amber-300">
-            <span id="timerDisplay">00:00</span>
-          </div>
-          <button onclick="selesaikanUjian()" class="bg-[#B45309] hover:bg-[#92400E] text-white text-xs font-semibold px-4 py-1.5 rounded-sm transition">
-            Selesai &amp; Kirim
-          </button>
-        </div>
-      </div>
-
-      <div class="bg-white border border-[#E2DDD3] overflow-hidden">
-        <iframe id="soalFrame" class="w-full min-h-[580px] border-0" sandbox="allow-scripts allow-forms allow-same-origin"></iframe>
-      </div>
-    </section>
-
-    <!-- 3. VIEW: HASIL -->
-    <section id="viewHasil" class="hidden bg-white border border-[#E2DDD3] p-8 sm:p-10 max-w-md mx-auto">
-      <div class="font-mono text-[11px] uppercase tracking-widest text-emerald-700 font-semibold mb-2">
-        &#10003; Terekam di Sistem
-      </div>
-      <h2 class="text-2xl font-extrabold text-[#0F2942] tracking-tight">Evaluasi Selesai</h2>
-      <p class="text-sm text-[#57534E] mt-1.5 leading-relaxed">
-        Terima kasih atas partisipasi Anda. Hasil evaluasi telah otomatis tersimpan ke rekap panitia.
-      </p>
-
-      <div class="mt-7 py-6 border-y border-[#E2DDD3] flex items-end justify-between">
-        <div>
-          <div class="font-mono text-[10px] uppercase tracking-widest text-[#78716C]">Skor Akhir</div>
-          <div id="hasilSkor" class="font-mono text-5xl font-semibold text-[#0F2942] mt-1 leading-none">0</div>
-        </div>
-        <div id="hasilDetail" class="font-mono text-xs text-[#57534E] text-right">
-          Benar: 0 / 0
-        </div>
-      </div>
-
-      <button onclick="location.reload()" class="mt-7 w-full border border-[#0F2942] text-[#0F2942] hover:bg-[#0F2942] hover:text-white text-sm font-semibold py-2.5 rounded-sm transition">
-        Kembali ke Halaman Utama
-      </button>
-    </section>
-
-    <!-- 4. VIEW: LOGIN ADMIN -->
-    <section id="viewAdminLogin" class="hidden bg-white border border-[#E2DDD3] p-7 sm:p-8 max-w-sm mx-auto">
-      <div class="font-mono text-[11px] uppercase tracking-widest text-[#78716C] mb-2">Akses Terbatas</div>
-      <h2 class="text-xl font-extrabold text-[#0F2942] tracking-tight">Panel Administrator</h2>
-      <p class="text-xs text-[#57534E] mt-1 mb-6 leading-relaxed">
-        Masukkan kata sandi untuk mengatur jenis pelatihan, mengunggah kode soal HTML, dan mengunduh nilai.
-      </p>
-      <form id="formLoginAdmin" class="space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-[#18181B] mb-1.5">Kata Sandi</label>
-          <input type="password" id="adminPassInput" required placeholder="••••••••" class="field-input w-full px-3.5 py-2.5 rounded-sm text-sm font-mono">
-        </div>
-        <button type="submit" class="w-full bg-[#0F2942] hover:bg-[#1A3D5F] text-white text-sm font-semibold py-2.5 rounded-sm transition">
-          Masuk
-        </button>
-      </form>
-    </section>
-
-    <!-- 5. VIEW: DASHBOARD ADMIN -->
-    <section id="viewAdmin" class="hidden space-y-6">
-      <!-- Tab Navigasi Model Underline -->
-      <div class="border-b border-[#D6D0C4] flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap gap-6">
-          <button onclick="switchAdminTab('pengaturan')" id="tabPengaturan" class="tab-underline active pb-3 text-sm transition">
-            Pengaturan Pelatihan
-          </button>
-          <button onclick="switchAdminTab('soal')" id="tabSoal" class="tab-underline pb-3 text-sm transition">
-            Kode Soal HTML
-          </button>
-          <button onclick="switchAdminTab('nilai')" id="tabNilai" class="tab-underline pb-3 text-sm transition">
-            Rekap Nilai
-          </button>
-        </div>
-        <button onclick="logoutAdmin()" class="pb-3 text-xs font-mono uppercase tracking-wider text-red-700 hover:underline">
-          Keluar
-        </button>
-      </div>
-
-      <!-- TAB 1: PENGATURAN -->
-      <div id="panelPengaturan" class="bg-white border border-[#E2DDD3] p-7">
-        <h3 class="text-base font-bold text-[#0F2942] mb-1">Informasi Pelatihan</h3>
-        <p class="text-xs text-[#57534E] mb-6">Perubahan akan langsung tampil pada halaman depan peserta.</p>
-        <form id="formPengaturan" class="space-y-4 max-w-lg">
-          <div>
-            <label class="block text-xs font-semibold text-[#18181B] mb-1.5">Jenis Pelatihan</label>
-            <input type="text" id="cfgJenis" required class="field-input w-full px-3.5 py-2.5 rounded-sm text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-[#18181B] mb-1.5">Mata Pelatihan</label>
-            <input type="text" id="cfgMata" required class="field-input w-full px-3.5 py-2.5 rounded-sm text-sm">
-          </div>
-          <div class="max-w-[180px]">
-            <label class="block text-xs font-semibold text-[#18181B] mb-1.5">Durasi (Menit)</label>
-            <input type="number" id="cfgWaktu" min="1" required class="field-input w-full px-3.5 py-2.5 rounded-sm text-sm font-mono">
-          </div>
-          <div class="pt-2">
-            <button type="submit" class="bg-[#0F2942] hover:bg-[#1A3D5F] text-white text-sm font-semibold px-6 py-2.5 rounded-sm transition">
-              Simpan Perubahan
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <!-- TAB 2: UPLOAD / PASTE KODE HTML SOAL -->
-      <div id="panelSoal" class="hidden bg-white border border-[#E2DDD3] p-7 space-y-5">
-        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[#E2DDD3] pb-4">
-          <div>
-            <h3 class="text-base font-bold text-[#0F2942]">Sumber Soal (HTML)</h3>
-            <p class="text-xs text-[#57534E] mt-0.5">Unggah file <code class="font-mono bg-[#F6F4EE] px-1">.html</code> atau tempel kode langsung ke editor.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="cursor-pointer bg-[#B45309] hover:bg-[#92400E] text-white text-xs font-semibold px-4 py-2 rounded-sm transition">
-              Upload .HTML
-              <input type="file" id="fileHtmlInput" accept=".html,.htm" class="hidden" onchange="handleFileUpload(event)">
-            </label>
-            <button type="button" onclick="isiTemplateSoal()" class="border border-[#D6D0C4] hover:border-[#0F2942] text-[#18181B] text-xs font-semibold px-3.5 py-2 rounded-sm transition">
-              Muat Contoh Template
-            </button>
-          </div>
-        </div>
-
-        <div class="bg-[#FAF8F3] border-l-2 border-[#B45309] px-4 py-3 text-xs text-[#57534E] leading-relaxed">
-          Agar skor otomatis tercatat ke Google Sheets, panggil fungsi ini saat tombol kirim di soal HTML ditekan:
-          <code class="block font-mono text-[11px] text-[#0F2942] mt-1">window.parent.postMessage({ type: 'SUBMIT_EVALUASI', skor: 80, benar: 4, totalSoal: 5 }, '*');</code>
-        </div>
-
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label class="text-xs font-semibold text-[#18181B]">Editor Kode</label>
-            <span class="font-mono text-[11px] text-[#78716C]"><span id="charCount">0</span> / 49.000 karakter</span>
-          </div>
-          <textarea id="htmlSoalEditor" rows="13" placeholder="Tempel kode HTML soal di sini..." class="w-full font-mono text-xs leading-relaxed p-4 rounded-sm border border-[#1E293B] bg-[#0F172A] text-[#E2E8F0] focus:outline-none focus:border-[#B45309]"></textarea>
-        </div>
-
-        <div class="flex flex-wrap gap-3">
-          <button onclick="simpanHtmlSoal()" class="bg-[#0F2942] hover:bg-[#1A3D5F] text-white text-sm font-semibold px-6 py-2.5 rounded-sm transition">
-            Simpan &amp; Aktifkan Soal
-          </button>
-          <button onclick="previewHtmlSoal()" class="border border-[#D6D0C4] hover:border-[#0F2942] text-[#18181B] text-sm font-semibold px-5 py-2.5 rounded-sm transition">
-            Pratinjau
-          </button>
-        </div>
-
-        <div id="previewContainer" class="hidden mt-4 border border-[#D6D0C4]">
-          <div class="bg-[#FAF8F3] px-4 py-2 text-xs font-mono text-[#57534E] flex justify-between items-center border-b border-[#D6D0C4]">
-            <span>PRATINJAU SOAL</span>
-            <button onclick="document.getElementById('previewContainer').classList.add('hidden')" class="text-red-700 font-semibold">TUTUP</button>
-          </div>
-          <iframe id="previewFrame" class="w-full h-[420px] border-0 bg-white" sandbox="allow-scripts allow-forms allow-same-origin"></iframe>
-        </div>
-      </div>
-
-      <!-- TAB 3: NILAI PESERTA -->
-      <div id="panelNilai" class="hidden bg-white border border-[#E2DDD3] p-7">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <div>
-            <h3 class="text-base font-bold text-[#0F2942]">Rekap Nilai Peserta</h3>
-            <p class="text-xs text-[#57534E] mt-0.5">Data diambil langsung dari Google Sheets.</p>
-          </div>
-          <div class="flex gap-2">
-            <button onclick="loadNilai()" class="border border-[#D6D0C4] hover:border-[#0F2942] text-[#18181B] text-xs font-semibold px-4 py-2 rounded-sm transition">
-              Muat Ulang
-            </button>
-            <button onclick="downloadCSV()" class="bg-[#0F2942] hover:bg-[#1A3D5F] text-white text-xs font-semibold px-4 py-2 rounded-sm transition">
-              Download CSV
-            </button>
-          </div>
-        </div>
-        <div class="overflow-x-auto border border-[#E2DDD3]">
-          <table class="w-full text-sm text-left border-collapse">
-            <thead>
-              <tr class="bg-[#FAF8F3] border-b border-[#E2DDD3] font-mono text-[11px] uppercase tracking-wider text-[#57534E]">
-                <th class="p-3.5">Waktu</th>
-                <th class="p-3.5">Nama</th>
-                <th class="p-3.5">NIP</th>
-                <th class="p-3.5">Instansi</th>
-                <th class="p-3.5 text-right">Skor</th>
-                <th class="p-3.5 text-right">Benar/Total</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyNilai" class="divide-y divide-[#E2DDD3]">
-              <tr><td colspan="6" class="p-6 text-center text-xs text-[#78716C]">Klik "Muat Ulang" untuk menampilkan data.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-[#E2DDD3] py-5 text-center text-xs text-[#78716C] font-mono">
-    Evaluasi Pelatihan &bull; Hybrid GAS + GitHub Pages
-  </footer>
-
-  <script>
-    // =========================================================================
-    // GANTI URL DI BAWAH DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
-    // =========================================================================
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbyRcWdYRxpHl5y8cALqvUM7TZMdFGkimpOh5RHXTevNv3N-r-7EXLKXGjdpO2H7YteJ/exec';
-
-    let appState = {
-      pengaturan: { jenis_pelatihan: '-', mata_pelatihan: '-', waktu_menit: 15 },
-      html_soal: '',
-      peserta: { nama: '', nip: '', instansi: '' },
-      adminPass: '',
-      nilaiData: [],
-      timerInterval: null,
-      sisaDetik: 0
-    };
-
-    function showToast(msg, isError = false) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.className = `fixed bottom-6 right-6 z-50 px-4 py-3 rounded-sm shadow-lg text-white text-xs font-semibold tracking-wide border ${isError ? 'bg-red-800 border-red-900' : 'bg-[#0F2942] border-[#0A1C2E]'}`;
-      el.classList.remove('hidden');
-      setTimeout(() => el.classList.add('hidden'), 3500);
+      border-color: var(--navy-light);
+      box-shadow: 0 0 0 3px rgba(27, 58, 107, 0.12);
     }
 
-    function showView(name) {
-      ['viewPeserta', 'viewUjian', 'viewHasil', 'viewAdminLogin', 'viewAdmin'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
-      });
-      const map = {
-        peserta: 'viewPeserta',
-        ujian: 'viewUjian',
-        hasil: 'viewHasil',
-        adminLogin: 'viewAdminLogin',
-        admin: 'viewAdmin'
-      };
-      if (map[name]) document.getElementById(map[name]).classList.remove('hidden');
-
-      // Update active state di header nav
-      const btnPeserta = document.getElementById('btnModePeserta');
-      const btnAdmin = document.getElementById('btnModeAdmin');
-      const isAdminView = (name === 'adminLogin' || name === 'admin');
-      btnPeserta.className = !isAdminView
-        ? 'px-3.5 py-1.5 rounded-sm text-xs font-semibold bg-white text-[#0F2942] transition'
-        : 'px-3.5 py-1.5 rounded-sm text-xs font-semibold text-slate-200 hover:text-white transition';
-      btnAdmin.className = isAdminView
-        ? 'px-3.5 py-1.5 rounded-sm text-xs font-semibold bg-white text-[#0F2942] transition'
-        : 'px-3.5 py-1.5 rounded-sm text-xs font-semibold text-slate-200 hover:text-white transition';
+    .sticky-bar {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(15, 36, 71, 0.06);
     }
 
-    async function callGAS(payload) {
-      const res = await fetch(GAS_URL, {
-        method: 'POST',
-        body: JSON.stringify(payload)
-      });
-      return await res.json();
+    .timer-box {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+      background: var(--gold-soft);
+      border: 1px solid #f3d082;
+      padding: 6px 12px;
+      border-radius: 8px;
     }
 
-    async function initApp() {
-      try {
-        const res = await fetch(`${GAS_URL}?action=getInitData`);
-        const json = await res.json();
-        if (json.status === 'success') {
-          appState.pengaturan = json.pengaturan;
-          appState.html_soal = json.html_soal || '';
-          document.getElementById('headerSub').textContent = `${json.pengaturan.jenis_pelatihan} — ${json.pengaturan.mata_pelatihan}`;
-          document.getElementById('badgeJenis').textContent = json.pengaturan.jenis_pelatihan;
-          document.getElementById('judulMata').textContent = json.pengaturan.mata_pelatihan;
-          document.getElementById('infoWaktu').textContent = json.pengaturan.waktu_menit;
-        }
-      } catch (e) {
-        document.getElementById('headerSub').textContent = 'URL Web App GAS belum dikonfigurasi.';
-        document.getElementById('badgeJenis').textContent = 'PERHATIAN';
+    .progress-text {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .nav-sidebar {
+      position: sticky;
+      top: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 36, 71, 0.04);
+    }
+
+    .nav-heading {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      border-bottom: 2px solid var(--gold-soft);
+      padding-bottom: 6px;
+    }
+
+    .legend {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .dot.answered {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .dot.current {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .nav-btn {
+      padding: 8px 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .nav-btn.answered {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .nav-btn.current {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(201, 152, 43, 0.28);
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 8px rgba(15, 36, 71, 0.04);
+    }
+
+    .q-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-light);
+      background: #eef2f8;
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin: 0 0 16px;
+      color: var(--text);
+      white-space: pre-line;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 9px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .option:hover {
+      background: #f8fafc;
+      border-color: #b8c7dc;
+    }
+
+    .option input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    .option.correct-opt {
+      background: var(--success-bg);
+      border-color: var(--success-bd);
+    }
+
+    .option.wrong-opt {
+      background: var(--danger-bg);
+      border-color: var(--danger-bd);
+    }
+
+    .pembahasan {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--navy-light);
+      font-size: 13.5px;
+      display: none;
+    }
+
+    .pembahasan.show {
+      display: block;
+    }
+
+    .step-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    button:hover:not(:disabled) { opacity: 0.93; }
+    button:active:not(:disabled) { transform: scale(0.99); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid var(--navy);
+    }
+
+    .result-card {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .result-card.show { display: block; }
+
+    .score-big {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .status-msg {
+      font-size: 13px;
+      margin-top: 10px;
+      color: var(--navy-light);
+      font-weight: 600;
+    }
+
+    @media (max-width: 820px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+      .nav-sidebar {
+        position: static;
       }
     }
 
-    document.getElementById('formIdentitas').addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!appState.html_soal.trim()) {
-        showToast('Soal HTML belum diunggah oleh Admin.', true);
-        return;
-      }
-      appState.peserta = {
-        nama: document.getElementById('pNama').value.trim(),
-        nip: document.getElementById('pNip').value.trim(),
-        instansi: document.getElementById('pInstansi').value.trim()
-      };
-      document.getElementById('ujianNama').textContent = appState.peserta.nama;
-      document.getElementById('soalFrame').srcdoc = appState.html_soal;
-
-      appState.sisaDetik = (Number(appState.pengaturan.waktu_menit) || 15) * 60;
-      updateTimerDisplay();
-      clearInterval(appState.timerInterval);
-      appState.timerInterval = setInterval(() => {
-        appState.sisaDetik--;
-        updateTimerDisplay();
-        if (appState.sisaDetik <= 0) {
-          clearInterval(appState.timerInterval);
-          selesaikanUjian();
-        }
-      }, 1000);
-
-      showView('ujian');
-    });
-
-    function updateTimerDisplay() {
-      const m = Math.floor(Math.max(0, appState.sisaDetik) / 60).toString().padStart(2, '0');
-      const s = (Math.max(0, appState.sisaDetik) % 60).toString().padStart(2, '0');
-      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    @media print {
+      .sticky-bar, .btn-row, .step-nav, .nav-sidebar { display: none !important; }
+      body { background: #fff; }
     }
-
-    window.addEventListener('message', (event) => {
-      if (event.data && event.data.type === 'SUBMIT_EVALUASI') {
-        kirimNilaiKeGAS(event.data.skor, event.data.benar, event.data.totalSoal);
-      }
-    });
-
-    function selesaikanUjian() {
-      const frame = document.getElementById('soalFrame');
-      frame.contentWindow.postMessage({ type: 'REQUEST_SUBMIT' }, '*');
-    }
-
-    async function kirimNilaiKeGAS(skor = 0, benar = 0, totalSoal = 0) {
-      clearInterval(appState.timerInterval);
-      try {
-        const json = await callGAS({
-          action: 'submitJawaban',
-          nama: appState.peserta.nama,
-          nip: appState.peserta.nip,
-          instansi: appState.peserta.instansi,
-          skor: skor,
-          benar: benar,
-          totalSoal: totalSoal
-        });
-        if (json.status === 'success') {
-          document.getElementById('hasilSkor').textContent = skor;
-          document.getElementById('hasilDetail').textContent = `Benar: ${benar} / ${totalSoal}`;
-          showView('hasil');
-        } else {
-          showToast(json.message || 'Gagal menyimpan nilai.', true);
-        }
-      } catch (e) {
-        showToast('Terjadi kesalahan koneksi saat menyimpan nilai.', true);
-      }
-    }
-
-    // ===================== ADMIN =====================
-    document.getElementById('formLoginAdmin').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const pass = document.getElementById('adminPassInput').value;
-      try {
-        const json = await callGAS({ action: 'loginAdmin', password: pass });
-        if (json.status === 'success') {
-          appState.adminPass = pass;
-          document.getElementById('cfgJenis').value = json.pengaturan.jenis_pelatihan;
-          document.getElementById('cfgMata').value = json.pengaturan.mata_pelatihan;
-          document.getElementById('cfgWaktu').value = json.pengaturan.waktu_menit;
-          document.getElementById('htmlSoalEditor').value = json.html_soal || '';
-          updateCharCount();
-          showView('admin');
-          showToast('Berhasil masuk ke panel admin.');
-        } else {
-          showToast(json.message || 'Kata sandi salah.', true);
-        }
-      } catch (err) {
-        showToast('Gagal terhubung ke server GAS.', true);
-      }
-    });
-
-    function logoutAdmin() {
-      appState.adminPass = '';
-      showView('peserta');
-    }
-
-    function switchAdminTab(tab) {
-      const panels = { pengaturan: 'panelPengaturan', soal: 'panelSoal', nilai: 'panelNilai' };
-      const btns = { pengaturan: 'tabPengaturan', soal: 'tabSoal', nilai: 'tabNilai' };
-      Object.keys(panels).forEach(k => {
-        document.getElementById(panels[k]).classList.toggle('hidden', k !== tab);
-        document.getElementById(btns[k]).classList.toggle('active', k === tab);
-      });
-      if (tab === 'nilai') loadNilai();
-    }
-
-    document.getElementById('formPengaturan').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const json = await callGAS({
-        action: 'savePengaturan',
-        password: appState.adminPass,
-        jenis_pelatihan: document.getElementById('cfgJenis').value.trim(),
-        mata_pelatihan: document.getElementById('cfgMata').value.trim(),
-        waktu_menit: Number(document.getElementById('cfgWaktu').value)
-      });
-      if (json.status === 'success') {
-        showToast(json.message);
-        initApp();
-      } else {
-        showToast(json.message, true);
-      }
-    });
-
-    const editorEl = document.getElementById('htmlSoalEditor');
-    editorEl.addEventListener('input', updateCharCount);
-    function updateCharCount() {
-      document.getElementById('charCount').textContent = editorEl.value.length.toLocaleString('id-ID');
-    }
-
-    function handleFileUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        editorEl.value = e.target.result;
-        updateCharCount();
-        showToast(`File "${file.name}" dimuat. Klik Simpan & Aktifkan.`);
-      };
-      reader.readAsText(file);
-    }
-
-    function previewHtmlSoal() {
-      document.getElementById('previewFrame').srcdoc = editorEl.value;
-      document.getElementById('previewContainer').classList.remove('hidden');
-    }
-
-    async function simpanHtmlSoal() {
-      const json = await callGAS({
-        action: 'saveHtmlSoal',
-        password: appState.adminPass,
-        html_soal: editorEl.value
-      });
-      if (json.status === 'success') {
-        appState.html_soal = editorEl.value;
-        showToast(json.message);
-      } else {
-        showToast(json.message, true);
-      }
-    }
-
-    function isiTemplateSoal() {
-      editorEl.value = `<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <style>
-    body { font-family: sans-serif; padding: 24px; background: #fff; color: #18181b; line-height: 1.5; }
-    .soal { border-bottom: 1px solid #e2ddd3; padding: 18px 0; }
-    label { display: block; padding: 7px 10px; cursor: pointer; margin-top: 4px; border: 1px solid transparent; }
-    label:hover { background: #f6f4ee; border-color: #e2ddd3; }
-    button { margin-top: 20px; background: #0f2942; color: #fff; border: none; padding: 11px 22px; font-weight: 600; cursor: pointer; }
   </style>
 </head>
 <body>
-  <form id="quizForm">
-    <div class="soal">
-      <p><strong>1.</strong> Apa fungsi utama Google Apps Script?</p>
-      <label><input type="radio" name="q1" value="A"> Membuat spreadsheet manual</label>
-      <label><input type="radio" name="q1" value="B"> Mengotomatisasi dan membangun web app terhubung Google Workspace</label>
-      <label><input type="radio" name="q1" value="C"> Mengedit foto</label>
+  <div class="header">
+    <div class="header-inner">
+      <div class="badge">KODE: BDK. SBY.1 • NO. DOK: PT-PM-SPA-01 • WAKTU: 30 MENIT</div>
+      <h1>EVALUASI PRETEST & POSTTEST — PELATIHAN KBC MAPEL</h1>
+      <p>Kurikulum Berbasis Cinta (KBC) & Pembelajaran Mendalam (Deep Learning) • Penyusun: Dr. Muh. Zainal, M.Si.</p>
     </div>
-    <div class="soal">
-      <p><strong>2.</strong> Layanan gratis untuk hosting halaman HTML statis dari repositori GitHub adalah?</p>
-      <label><input type="radio" name="q2" value="A"> GitHub Pages</label>
-      <label><input type="radio" name="q2" value="B"> Google Drive</label>
-      <label><input type="radio" name="q2" value="C"> Notepad</label>
+  </div>
+
+  <div class="container">
+    <div id="resultBox" class="result-card">
+      <div class="card-title">
+        <span>HASIL EVALUASI PESERTA</span>
+        <span id="badgeJenisTes" class="badge" style="color: var(--navy); margin:0;">PRETEST</span>
+      </div>
+      <div id="identitasRingkasan" style="font-size: 13.5px; color: var(--muted); margin-bottom: 10px;"></div>
+      <div class="score-big" id="skorAkhir">0 / 100</div>
+      <div id="kategoriCapaian" style="font-weight: 700; font-size: 15px; color: var(--navy-light); margin-bottom: 6px;"></div>
+      <div id="interpretasiCapaian" style="font-size: 13.5px;"></div>
+      <div id="saveStatus" class="status-msg"></div>
     </div>
-    <button type="button" onclick="hitungDanKirim()">Kirim Jawaban</button>
-  </form>
+
+    <div class="card">
+      <h2 class="card-title">Identitas Peserta</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="namaLengkap">Nama Lengkap *</label>
+          <input type="text" id="namaLengkap" placeholder="Masukkan nama lengkap" />
+        </div>
+        <div class="field">
+          <label for="jenisTes">Jenis Tes *</label>
+          <select id="jenisTes">
+            <option value="PRETEST">PRETEST</option>
+            <option value="POSTTEST">POSTTEST</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="nipNpk">NIP / NPK</label>
+          <input type="text" id="nipNpk" placeholder="Masukkan NIP atau NPK" />
+        </div>
+        <div class="field">
+          <label for="asalMadrasah">Asal Madrasah *</label>
+          <input type="text" id="asalMadrasah" placeholder="Contoh: MTsN / MAN / MI ..." />
+        </div>
+        <div class="field">
+          <label for="mataPelajaran">Mata Pelajaran *</label>
+          <input type="text" id="mataPelajaran" placeholder="Contoh: Bahasa Indonesia, IPA, Akidah Akhlak" />
+        </div>
+        <div class="field">
+          <label for="kabKota">Kabupaten / Kota *</label>
+          <input type="text" id="kabKota" placeholder="Masukkan kabupaten/kota" />
+        </div>
+      </div>
+      <p style="font-size: 12.5px; color: var(--muted); margin: 12px 0 0;">
+        <strong>Petunjuk Pengerjaan:</strong> Pilih jenis tes (<strong>PRETEST</strong> atau <strong>POSTTEST</strong>), kerjakan soal satu per satu lewat navigasi kiri, lalu tekan <strong>Selesai & Kirim Nilai</strong>.
+      </p>
+    </div>
+
+    <div class="sticky-bar">
+      <div class="progress-text" id="progressText">Terjawab: 0 dari 25 soal • Belum terjawab: 25</div>
+      <div class="timer-box" id="timerBox">Sisa Waktu: 30:00</div>
+    </div>
+
+    <form id="quizForm" novalidate>
+      <div class="exam-layout">
+        <aside class="nav-sidebar">
+          <h3 class="nav-heading">Navigasi Nomor Soal</h3>
+          <div class="legend">
+            <div class="legend-item"><span class="dot current"></span> Sedang dibuka</div>
+            <div class="legend-item"><span class="dot answered"></span> Sudah dijawab</div>
+            <div class="legend-item"><span class="dot"></span> Belum dijawab</div>
+          </div>
+          <div id="navGrid" class="nav-grid"></div>
+        </aside>
+
+        <div>
+          <div id="soalStage"></div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="btnSelesai">Selesai & Kirim Nilai</button>
+            <button type="submit" class="btn-primary" id="btnSubmit">Kirim Jawaban</button>
+            <button type="button" class="btn-gold" id="btnAcakUlang">Acak Urutan Soal & Opsi</button>
+            <button type="button" class="btn-outline" id="btnReset">Reset Jawaban</button>
+            <button type="button" class="btn-outline" onclick="window.print()">Cetak / Simpan PDF</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
 
   <script>
-    const kunci = { q1: 'B', q2: 'A' };
-    function hitungDanKirim() {
-      const total = Object.keys(kunci).length;
-      let benar = 0;
-      for (const k in kunci) {
-        const pilih = document.querySelector('input[name="' + k + '"]:checked');
-        if (pilih && pilih.value === kunci[k]) benar++;
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbyRcWdYRxpHl5y8cALqvUM7TZMdFGkimpOh5RHXTevNv3N-r-7EXLKXGjdpO2H7YteJ/exec";
+
+    const SOAL_DATA = [
+      {
+        no: 1,
+        materi: "MI 1: Overview Konsep KBC (C3–C4)",
+        q: "Dalam rapat awal tahun ajaran, seorang guru senior berpendapat bahwa Kurikulum Berbasis Cinta (KBC) akan menambah beban administrasi karena guru harus membuat mata pelajaran baru di luar Kurikulum Merdeka. Penjelasan konseptual yang paling tepat untuk meluruskan anggapan tersebut adalah...",
+        opts: {
+          A: "KBC memang menggantikan seluruh struktur Kurikulum Merdeka dengan mata pelajaran akhlak terapan di setiap jenjang madrasah.",
+          B: "KBC bukan kurikulum baru yang berdiri sendiri, melainkan pendekatan penguatan nilai kasih sayang yang diinsersikan ke dalam kurikulum yang sudah berjalan.",
+          C: "KBC hanya berlaku untuk rumpun mata pelajaran Pendidikan Agama Islam (PAI) dan Bimbingan Konseling saja.",
+          D: "KBC cukup dilaksanakan melalui kegiatan seremonial apel pagi tanpa perlu masuk ke perencanaan pembelajaran di kelas."
+        },
+        ans: "B",
+        bahasan: "Materi Inti 1 — Hakikat KBC: Kurikulum Berbasis Cinta bukan pengganti kurikulum nasional atau mata pelajaran baru, melainkan roh/pendekatan nilai yang diinsersikan secara organik ke dalam pembelajaran yang berjalan."
+      },
+      {
+        no: 2,
+        materi: "MI 1: Overview Konsep KBC (C3–C4)",
+        q: "Perhatikan dua cara pandang berikut: (1) Memandang alam sekadar sebagai sumber daya ekonomi yang bebas dieksploitasi demi memenuhi kebutuhan manusia; (2) Memandang alam sebagai manifestasi ayat-ayat Tuhan dan sesama makhluk yang bertasbih sehingga wajib dirawat dengan empati. Pergeseran paradigma pada nomor (2) mencerminkan pilar Panca Cinta...",
+        opts: {
+          A: "Cinta Ilmu dan Cinta Tanah Air",
+          B: "Cinta Diri dan Sesama",
+          C: "Cinta Lingkungan (Ekoteologi)",
+          D: "Cinta Budaya dan Kearifan Lokal"
+        },
+        ans: "C",
+        bahasan: "Materi Inti 1 — Pilar Panca Cinta: Pergeseran dari antroposentrisme menuju ekoteologi (memandang alam sebagai tanda kebesaran Allah yang harus dirawat dengan empati) merupakan inti pilar Cinta Lingkungan."
+      },
+      {
+        no: 3,
+        materi: "MI 1: Overview Konsep KBC (C3–C4)",
+        q: "Seorang guru Bahasa Indonesia di MTs memfasilitasi murid menulis surat apresiasi untuk petugas kebersihan madrasah setelah menganalisis teks tanggapan. Pilar Panca Cinta yang paling dominan diinsersikan dalam kegiatan tersebut adalah...",
+        opts: {
+          A: "Cinta Diri dan Sesama",
+          B: "Cinta Ilmu dan Teknologi",
+          C: "Cinta Tanah Air dan Bangsa",
+          D: "Cinta Lingkungan dan Ekosistem"
+        },
+        ans: "A",
+        bahasan: "Materi Inti 1 — Panca Cinta: Menghargai martabat sesama manusia tanpa memandang status sosial dan menumbuhkan empati sosial merupakan wujud nyata pilar Cinta Diri dan Sesama."
+      },
+      {
+        no: 4,
+        materi: "MI 1: Overview Konsep KBC (C3–C4)",
+        q: "Dalam menciptakan ekosistem pembelajaran KBC, madrasah menerapkan Prinsip 9K (Keamanan, Kenyamanan, Kebersihan, Keindahan, Kekeluargaan, Kedamaian, Keteraturan, Keteladanan, dan Keterbukaan). Jika seorang guru secara konsisten menyapa murid dengan ramah, meminta maaf ketika keliru menjelaskan konsep, dan menepati kesepakatan waktu kelas, maka prinsip yang paling menonjol ditunjukkan guru adalah...",
+        opts: {
+          A: "Kebersihan dan Keindahan",
+          B: "Keteladanan dan Kekeluargaan",
+          C: "Keteraturan dan Keamanan Fisik",
+          D: "Kedamaian dan Keterbukaan Administrasi"
+        },
+        ans: "B",
+        bahasan: "Materi Inti 1 — Prinsip 9K: Sikap rendah hati guru untuk mengakui kekeliruan, menyapa hangat, dan konsisten menepati janji merupakan wujud Keteladanan yang membangun iklim Kekeluargaan."
+      },
+      {
+        no: 5,
+        materi: "MI 1: Overview Konsep KBC (C3–C4)",
+        q: "Tujuan strategis implementasi Kurikulum Berbasis Cinta di madrasah adalah melahirkan generasi yang tidak hanya cerdas secara intelektual, tetapi juga...",
+        opts: {
+          A: "mampu menghafal seluruh definisi teoretis tentang toleransi dan moderasi beragama untuk ujian akhir.",
+          B: "memiliki kepekaan empati, kematangan emosional-spiritual, dan moderasi beragama yang terwujud dalam perilaku nyata.",
+          C: "selalu patuh tanpa pernah mengajukan pertanyaan kritis kepada guru maupun teman sejawatnya.",
+          D: "unggul dalam kompetisi individual sehingga mampu mengalahkan teman sekelasnya dalam peringkat akademik."
+        },
+        ans: "B",
+        bahasan: "Materi Inti 1 — Tujuan Strategis KBC: KBC menyasar keseimbangan olah pikir dengan kematangan emosional-spiritual, empati sosial, dan sikap moderat dalam tindakan nyata."
+      },
+      {
+        no: 6,
+        materi: "MI 2: Implementasi KBC & Deep Learning (C4–C5)",
+        q: "Seorang guru IPA mengajarkan materi pencemaran air. Di lima menit terakhir menjelang bel pulang, ia berhenti membahas materi dan memberikan ceramah panjang berisi nasihat agar murid tidak membuang sampah sembarangan. Ditinjau dari konsep implementasi KBC, praktik guru tersebut kurang tepat karena...",
+        opts: {
+          A: "seharusnya nasihat moral diberikan di awal pelajaran selama 15 menit sebelum masuk ke rumus IPA.",
+          B: "guru memisahkan nilai kasih sayang sebagai ceramah tambahan (tempelan), bukan menginsersikannya secara organik ke dalam proses penyelidikan konsep.",
+          C: "materi pencemaran air tidak memiliki kaitan langsung dengan pilar Panca Cinta mana pun.",
+          D: "ceramah moral hanya boleh dilakukan oleh guru Akidah Akhlak atau pembina keagamaan."
+        },
+        ans: "B",
+        bahasan: "Materi Inti 2 — Integrasi & Insersi: Insersi KBC dilakukan secara menyatu (organik) dalam pengalaman belajar dan penalaran konsep, bukan berupa khotbah moral terpisah di akhir pelajaran."
+      },
+      {
+        no: 7,
+        materi: "MI 2: Implementasi KBC & Deep Learning (C4–C5)",
+        q: "Dalam kerangka Pembelajaran Mendalam (Deep Learning), terdapat tiga prinsip utama pengalaman belajar: Berkesadaran (Mindful), Bermakna (Meaningful), dan Menggembirakan (Joyful). Aktivitas guru yang mengajak murid melakukan jeda hening sejenak untuk menyadari kondisi emosi diri dan menghubungkan tujuan belajar hari ini dengan manfaat nyata bagi kehidupan mereka mencerminkan prinsip...",
+        opts: {
+          A: "Joyful dan Kompetitif",
+          B: "Mindful dan Meaningful",
+          C: "Memorizing dan Repetitive",
+          D: "Standardized dan Evaluative"
+        },
+        ans: "B",
+        bahasan: "Materi Inti 2 — Prinsip Deep Learning: Kesadaran penuh terhadap kondisi diri dan tujuan belajar adalah Mindful, sedangkan mengaitkan materi dengan relevansi kehidupan nyata adalah Meaningful."
+      },
+      {
+        no: 8,
+        materi: "MI 2: Implementasi KBC & Deep Learning (C4–C5)",
+        q: "Perhatikan urutan kegiatan inti pembelajaran berikut pada topik Teks Persuasi:\n(1) Murid merancang poster kampanye empatik untuk mengajak warga madrasah mengurangi sampah plastik berdasarkan hasil audit lapangan.\n(2) Murid membedah struktur argumen fakta-opini dan kepekaan pilihan kata pada dua contoh teks persuasi.\n(3) Murid menulis refleksi pribadi tentang perubahan sikap yang mereka rasakan setelah melaksanakan kampanye.\nUrutan siklus pengalaman belajar Pembelajaran Mendalam (Memahami – Mengaplikasikan – Merefleksikan) yang paling tepat adalah...",
+        opts: {
+          A: "(1) – (2) – (3)",
+          B: "(2) – (1) – (3)",
+          C: "(2) – (3) – (1)",
+          D: "(3) – (2) – (1)"
+        },
+        ans: "B",
+        bahasan: "Materi Inti 2 — Siklus Pengalaman Belajar Deep Learning: Dimulai dari konstruksi konsep dasar/Memahami (2), dilanjutkan transfer pengetahuan ke konteks nyata/Mengaplikasikan (1), dan ditutup pemaknaan diri/Merefleksikan (3)."
+      },
+      {
+        no: 9,
+        materi: "MI 2: Implementasi KBC & Deep Learning (C4–C5)",
+        q: "Sebuah kelas di MTs memiliki kemampuan membaca pemahaman yang sangat beragam: sebagian murid sudah lancar menganalisis teks kompleks, sementara sebagian lainnya masih kesulitan menemukan ide pokok. Agar pembelajaran tetap memanusiakan dan berprinsip Joyful tanpa merendahkan murid yang tertinggal, strategi pedagogis yang paling tepat adalah...",
+        opts: {
+          A: "mengelompokkan murid berdasarkan nilai rapor dan mengumumkan kelompok 'lambat belajar' agar mereka termotivasi.",
+          B: "menyediakan teks stimulus dengan tingkat kompleksitas bertingkat dan pendampingan terfokus (scaffolding) tanpa memberi label negatif.",
+          C: "memberikan tugas menyalin ulang isi buku paket bagi murid yang belum mampu menganalisis teks.",
+          D: "menyeragamkan tingkat kesulitan soal tingkat tinggi bagi semua murid demi menjaga standar mutu."
+        },
+        ans: "B",
+        bahasan: "Materi Inti 2 — Pedagogi Humanis & Diferensiasi: Scaffolding dan diferensiasi konten/proses tanpa pelabelan negatif menjaga keamanan psikologis murid sekaligus memfasilitasi pertumbuhan setiap individu."
+      },
+      {
+        no: 10,
+        materi: "MI 2: Implementasi KBC & Deep Learning (C4–C5)",
+        q: "Model pembelajaran yang paling efektif digunakan ketika guru ingin murid menyelidiki persoalan nyata di lingkungan madrasah—seperti perundungan verbal atau pemborosan air wudhu—lalu merumuskan solusi berbasis empati adalah...",
+        opts: {
+          A: "Drill and Practice berbasis latihan soal pilihan ganda",
+          B: "Problem-Based Learning (PBL) atau Service Learning",
+          C: "Ceramah satu arah berbasis hafalan definisi",
+          D: "Kompetisi individu berbasis sistem gugur"
+        },
+        ans: "B",
+        bahasan: "Materi Inti 2 — Model Pembelajaran Rekomendasi KBC: Problem-Based Learning (PBL) dan Service Learning mendorong empati sosial melalui pemecahan masalah nyata dan pelayanan kepada lingkungan."
+      },
+      {
+        no: 11,
+        materi: "MI 2: Implementasi KBC & Deep Learning (C4–C5)",
+        q: "Dalam struktur Kurikulum Merdeka di madrasah (KMA 1503 Tahun 2025 dan BSKAP 058/2025), kegiatan kokurikuler yang diinsersi nilai KBC diarahkan untuk memperkuat...",
+        opts: {
+          A: "jam tambahan bimbingan belajar menghadapi ujian tulis akhir semester.",
+          B: "delapan Dimensi Profil Lulusan melalui pembelajaran kolaboratif lintas mata pelajaran yang kontekstual.",
+          C: "latihan baris-berbaris dan hafalan tata tertib madrasah secara terpisah dari mata pelajaran.",
+          D: "penggantian seluruh jam intrakurikuler menjadi kegiatan luar kelas."
+        },
+        ans: "B",
+        bahasan: "Materi Inti 2 — Implementasi Kokurikuler: Kokurikuler dirancang lintas disiplin ilmu untuk menguatkan 8 Dimensi Profil Lulusan secara kontekstual dan bermakna."
+      },
+      {
+        no: 12,
+        materi: "MI 3: Asesmen Pembelajaran KBC (C4–C5)",
+        q: "Dalam perspektif Kurikulum Berbasis Cinta, asesmen diposisikan sebagai sarana untuk memanusiakan murid dan menumbuhkan pola pikir berkembang (growth mindset). Manakah penamaan kategori capaian pada rubrik penilaian yang paling selaras dengan prinsip KBC?",
+        opts: {
+          A: "Gagal Total – Kurang – Cukup – Sempurna",
+          B: "Bodoh – Lambat – Rata-rata – Pintar",
+          C: "Perlu Bimbingan – Mulai Berkembang – Berkembang Sesuai Harapan – Sangat Berkembang",
+          D: "Tidak Layak – Diragukan – Layak – Sangat Layak"
+        },
+        ans: "C",
+        bahasan: "Materi Inti 3 — Growth Mindset dalam Rubrik: KBC menghindari label yang mematikan motivasi (seperti gagal/bodoh) dan menggunakan bahasa perkembangan kompetensi (PB, MB, BSH, SB)."
+      },
+      {
+        no: 13,
+        materi: "MI 3: Asesmen Pembelajaran KBC (C4–C5)",
+        q: "Sebelum mengumpulkan karya teks persuasi kepada guru, murid diminta saling bertukar draf dengan teman sebangku menggunakan lembar ceklis untuk memberikan satu apresiasi dan satu saran perbaikan bahasa yang lebih santun. Praktik ini merupakan penerapan...",
+        opts: {
+          A: "Assessment of Learning (Penilaian Akhir)",
+          B: "Assessment as Learning (Penilaian sebagai Pembelajaran)",
+          C: "Asesmen Diagnostik Kognitif Awal",
+          D: "Asesmen Sumatif Akhir Semester"
+        },
+        ans: "B",
+        bahasan: "Materi Inti 3 — Trilogi Asesmen: Penilaian diri (self-assessment) dan penilaian antarteman (peer-assessment) yang melatih kesadaran metakognitif murid termasuk Assessment as Learning."
+      },
+      {
+        no: 14,
+        materi: "MI 3: Asesmen Pembelajaran KBC (C4–C5)",
+        q: "Perbedaan mendasar antara Assessment for Learning dan Assessment of Learning dalam pembelajaran berbasis cinta adalah...",
+        opts: {
+          A: "Assessment for Learning dilakukan sepanjang proses belajar untuk memetakan kebutuhan pendampingan murid, sedangkan Assessment of Learning dilakukan di akhir untuk mengukur ketercapaian tujuan pembelajaran.",
+          B: "Assessment for Learning hanya menilai aspek sikap spiritual, sedangkan Assessment of Learning hanya menilai hafalan rumus.",
+          C: "Assessment for Learning wajib berupa tes tulis pilihan ganda, sedangkan Assessment of Learning berupa observasi.",
+          D: "Assessment for Learning dikerjakan oleh kepala madrasah, sedangkan Assessment of Learning dikerjakan oleh orang tua."
+        },
+        ans: "A",
+        bahasan: "Materi Inti 3 — Trilogi Asesmen: Assessment for Learning bersifat formatif (umpan balik perbaikan selama proses), sedangkan Assessment of Learning bersifat sumatif di akhir lingkup materi."
+      },
+      {
+        no: 15,
+        materi: "MI 3: Asesmen Pembelajaran KBC (C4–C5)",
+        q: "Seorang murid membuat poster kampanye anti-sampah dengan ilustrasi yang sangat menarik, tetapi kalimat ajakannya masih bernada menyalahkan (contoh: 'Dasar pemalas, buang sampah saja tidak becus!'). Jika guru menerapkan teknik Sandwich Feedback berbasis cinta, respons tertulis yang paling tepat adalah...",
+        opts: {
+          A: "'Gambarmu bagus, tapi bahasamu sangat kasar dan tidak mencerminkan akhlak murid madrasah. Segera ganti seluruhnya!'",
+          B: "'Pilihan warna dan ilustrasi postermu sangat kuat menarik perhatian! Agar pesan cintanya lebih menyentuh hati pembaca tanpa membuat mereka tersinggung, coba ubah kalimat ajakan di bagian bawah menjadi kalimat ajakan positif. Kamu punya bakat desain yang hebat untuk menginspirasi teman-teman!'",
+          C: "'Nilai sementara 60 karena melanggar etika berbahasa. Silakan baca ulang buku paket halaman 45.'",
+          D: "'Sudah bagus sekali, tidak ada yang perlu diperbaiki karena yang penting gambarnya sudah sesuai tema.'"
+        },
+        ans: "B",
+        bahasan: "Materi Inti 3 — Sandwich Feedback: Memadukan tiga lapis: (1) Apresiasi spesifik atas kekuatan karya, (2) Saran perbaikan konstruktif dengan bahasa empatik, dan (3) Penguatan keyakinan atas potensi murid."
+      },
+      {
+        no: 16,
+        materi: "MI 3: Asesmen Pembelajaran KBC (C4–C5)",
+        q: "Untuk menilai tumbuhnya karakter empati dan kepedulian murid selama proyek kokurikuler berlangsung secara autentik, instrumen asesmen yang paling tepat digunakan guru adalah...",
+        opts: {
+          A: "soal pilihan ganda 40 butir tentang pengertian empati menurut para ahli.",
+          B: "lembar observasi perilaku terstruktur yang dilengkapi catatan anekdot peristiwa nyata di kelas/lapangan.",
+          C: "tes lisan menghafal lima pilar Panca Cinta secara berurutan.",
+          D: "daftar hadir ketepatan waktu pengumpulan tugas individu."
+        },
+        ans: "B",
+        bahasan: "Materi Inti 3 — Teknik & Instrumen Asesmen Autentik: Karakter dan perilaku kasih sayang paling valid diukur melalui observasi perilaku nyata dan catatan anekdot, bukan sekadar tes hafalan definisi."
+      },
+      {
+        no: 17,
+        materi: "MI 4: Penyusunan RPP & Pemanfaatan AI (C3–C5)",
+        q: "Dalam Rencana Pelaksanaan Pembelajaran (RPP) format Pembelajaran Mendalam (Deep Learning) yang mengacu pada KMA 1503 Tahun 2025, komponen utama yang harus tersusun secara koheren meliputi...",
+        opts: {
+          A: "Identitas Sekolah, Kompetensi Inti, Kompetensi Dasar, Metode Ceramah, dan Daftar Nilai.",
+          B: "Identifikasi, Desain Pembelajaran, Pengalaman Belajar, dan Asesmen Pembelajaran.",
+          C: "Pendahuluan, Tinjauan Pustaka, Metodologi Penelitian, dan Daftar Pustaka.",
+          D: "Program Tahunan, Program Semester, Jurnal Mengajar, dan Presensi."
+        },
+        ans: "B",
+        bahasan: "Materi Inti 4 — 4 Elemen Perencanaan Deep Learning: Empat komponen inti RPP format Pembelajaran Mendalam adalah (1) Identifikasi, (2) Desain Pembelajaran, (3) Pengalaman Belajar, dan (4) Asesmen."
+      },
+      {
+        no: 18,
+        materi: "MI 4: Penyusunan RPP & Pemanfaatan AI (C3–C5)",
+        q: "Pada bagian 'Identifikasi' dalam RPP format Deep Learning terintegrasi KBC, selain mencantumkan kesiapan belajar murid dan karakteristik materi pelajaran, guru juga memetakan...",
+        opts: {
+          A: "daftar sanksi bagi murid yang terlambat mengumpulkan tugas.",
+          B: "Dimensi Profil Lulusan (dari 8 dimensi) serta fokus pilar Panca Cinta yang relevan.",
+          C: "rincian anggaran belanja sarana prasarana madrasah selama satu tahun.",
+          D: "daftar peringkat nilai ujian nasional tiga tahun terakhir."
+        },
+        ans: "B",
+        bahasan: "Materi Inti 4 — Elemen Identifikasi RPP: Bagian Identifikasi memuat kesiapan peserta didik, karakteristik materi, pemetaan Dimensi Profil Lulusan, dan fokus insersi Panca Cinta."
+      },
+      {
+        no: 19,
+        materi: "MI 4: Penyusunan RPP & Pemanfaatan AI (C3–C5)",
+        q: "Seorang guru ingin memanfaatkan kecerdasan buatan (AI) untuk membantu menyusun draf awal RPP Deep Learning Berbasis Cinta. Agar keluaran AI tajam, kontekstual, dan tidak generik, guru menerapkan formula prompting R-T-C-F, yaitu...",
+        opts: {
+          A: "Reading – Testing – Copying – Finishing",
+          B: "Role (Peran) – Task (Tugas) – Context (Konteks) – Format (Bentuk Luaran)",
+          C: "Regulation – Theory – Curriculum – Facility",
+          D: "Review – Training – Coaching – Feedback"
+        },
+        ans: "B",
+        bahasan: "Materi Inti 4 — Formula Prompting AI: Formula R-T-C-F (Role, Task, Context, Format) memastikan AI memahami peran pedagogis, tugas spesifik, konteks karakteristik murid/madrasah, dan format luaran yang diinginkan."
+      },
+      {
+        no: 20,
+        materi: "MI 4: Penyusunan RPP & Pemanfaatan AI (C3–C5)",
+        q: "Setelah menghasilkan draf RPP menggunakan AI, langkah krusial yang wajib dilakukan guru sebelum menggunakannya di kelas sesuai prinsip 'Human-in-the-Loop' adalah...",
+        opts: {
+          A: "langsung mencetak dan mengunggahnya ke administrasi madrasah tanpa membaca ulang agar hemat waktu.",
+          B: "melakukan kurasi kritis: memeriksa kesesuaian dengan karakteristik murid nyata, ketepatan dalil/konsep, serta menghaluskan bahasa agar bernuansa kasih sayang.",
+          C: "menghapus seluruh bagian refleksi murid karena dianggap terlalu memakan waktu.",
+          D: "mengganti seluruh aktivitas diskusi kelompok menjadi tugas individu berbasis aplikasi AI."
+        },
+        ans: "B",
+        bahasan: "Materi Inti 4 — Etika & Kurasi AI: AI hanya berperan sebagai co-pilot; guru tetap memegang kendali pedagogis (Human-in-the-Loop) untuk mengkurasi akurasi konsep, konteks murid, dan ruh empati."
+      },
+      {
+        no: 21,
+        materi: "MI 4: Penyusunan RPP & Pemanfaatan AI (C3–C5)",
+        q: "Dalam memanfaatkan AI untuk menyusun perangkat pembelajaran maupun asesmen, aturan etika privasi data yang wajib dipatuhi guru adalah...",
+        opts: {
+          A: "mengunggah daftar nama lengkap, NISN, alamat rumah, dan catatan masalah psikologis murid ke dalam prompt AI publik agar analisisnya akurat.",
+          B: "menganonimkan identitas murid dan hanya memasukkan deskripsi umum profil kesiapan belajar kelas tanpa data pribadi sensitif.",
+          C: "meminta AI menentukan kelulusan akhir murid secara otomatis berdasarkan hasil pindaian foto wajah.",
+          D: "menggunakan seluruh teks hasil AI untuk menggantikan peran guru dalam memberikan umpan balik lisan di kelas."
+        },
+        ans: "B",
+        bahasan: "Materi Inti 4 — Etika Privasi Data AI: Guru dilarang memasukkan data pribadi sensitif murid (nama lengkap, NISN, rekam medis/psikologis) ke sistem AI publik; gunakan deskripsi profil yang dianonimkan."
+      },
+      {
+        no: 22,
+        materi: "MI 5 & 6: Praktik OJT & Ekosistem Madrasah (C4–C6)",
+        q: "Pada tahap On-the-Job Training (OJT), guru melaksanakan praktik pembelajaran di kelas lalu mengisi Jurnal Refleksi OJT (LK 4). Fokus utama refleksi yang diharapkan pada pelatihan KBC adalah...",
+        opts: {
+          A: "membuktikan bahwa RPP yang disusun telah terlaksana 100% sempurna tanpa satu pun kendala di kelas.",
+          B: "menganalisis secara jujur momen keberhasilan insersi cinta, kendala emosional/pedagogis yang muncul, respon murid, dan rencana perbaikan ke depan.",
+          C: "mencatat daftar murid yang melanggar tata tertib selama rekaman video berlangsung.",
+          D: "membandingkan kelemahan metode mengajar rekan sejawat di madrasah."
+        },
+        ans: "B",
+        bahasan: "Materi Inti 6 — Jurnal Refleksi OJT: Refleksi OJT bertujuan menumbuhkan kesadaran profesional guru melalui evaluasi jujur atas dinamika emosi, interaksi kelas, dan dampak belajar murid."
+      },
+      {
+        no: 23,
+        materi: "MI 5 & 6: Praktik OJT & Ekosistem Madrasah (C4–C6)",
+        q: "Saat melaksanakan praktik mengajar (real teaching) OJT, guru mendapati dua kelompok murid bersitegang karena perbedaan pendapat saat diskusi. Tindakan guru yang paling mencerminkan kompetensi pedagogis berbasis cinta adalah...",
+        opts: {
+          A: "langsung membubarkan diskusi kelompok dan meminta seluruh kelas mengerjakan soal di buku paket dalam diam.",
+          B: "memfasilitasi jeda tenang (mindful pause), mendengarkan kedua sudut pandang tanpa menghakimi, lalu membimbing murid menemukan titik temu dengan bahasa empatik.",
+          C: "menentukan secara sepihak kelompok mana yang benar dan memberi pengurangan nilai sikap pada kelompok lawan.",
+          D: "mengabaikan ketegangan tersebut agar target materi selesai tepat waktu."
+        },
+        ans: "B",
+        bahasan: "Materi Inti 6 — Praktik Real Teaching 9K: Konflik di kelas menjadi momen emas (teachable moment) untuk mempraktikkan kedamaian, keterbukaan, dan empati secara langsung."
+      },
+      {
+        no: 24,
+        materi: "Penguatan Kokurikuler & Ekstrakurikuler (C4–C5)",
+        q: "Dalam merancang proyek kokurikuler lintas mata pelajaran bertema 'Madrasah Hijau, Hati Teduh' (kolaborasi Bahasa Indonesia, IPA, dan Akidah Akhlak), ciri khas utama yang membedakannya dari pembelajaran intrakurikuler biasa adalah...",
+        opts: {
+          A: "setiap guru mata pelajaran memberikan ujian tulis terpisah pada hari yang sama.",
+          B: "ketiga mata pelajaran menyatu memecahkan satu persoalan kontekstual yang sama melalui alur Memahami–Mengaplikasikan–Merefleksikan menuju satu produk aksi bersama.",
+          C: "murid mengerjakan proyek di rumah masing-masing tanpa pendampingan proses dari guru.",
+          D: "kegiatan hanya berfokus pada lomba kebersihan kelas antarwali kelas."
+        },
+        ans: "B",
+        bahasan: "Penguatan Kokurikuler (LK 5): Kokurikuler lintas mapel mengintegrasikan berbagai disiplin ilmu secara kolaboratif untuk memecahkan masalah nyata dan menguatkan Dimensi Profil Lulusan."
+      },
+      {
+        no: 25,
+        materi: "Penguatan Kokurikuler & Ekstrakurikuler (C4–C5)",
+        q: "Sebuah madrasah ingin merevitalisasi kegiatan ekstrakurikuler (seperti Pramuka, PMR, atau Jurnalistik) agar selaras dengan Kurikulum Berbasis Cinta dan Prinsip 9K. Kebijakan pembinaan yang paling mendesak untuk diterapkan adalah...",
+        opts: {
+          A: "mempertahankan tradisi perpeloncoan atau bentakan senior kepada anggota baru demi melatih ketahanan mental.",
+          B: "menghapus seluruh bentuk senioritas dan perpeloncoan, menggantinya dengan budaya mentor sebaya yang suportif, inklusif, dan menghargai setiap anggota.",
+          C: "membatasi keanggotaan ekstrakurikuler hanya bagi murid yang memiliki nilai akademik peringkat 10 besar.",
+          D: "mewajibkan seluruh kegiatan ekstrakurikuler berorientasi pada perolehan piala kejuaraan tingkat nasional."
+        },
+        ans: "B",
+        bahasan: "Penguatan Ekstrakurikuler (LK 6): Ekstrakurikuler berbasis cinta menjamin keamanan fisik dan psikologis (Prinsip 9K) dengan menghapus senioritas/perpeloncoan dan membangun ekosistem mentor sebaya yang memanusiakan."
       }
-      const skor = Math.round((benar / total) * 100);
-      window.parent.postMessage({ type: 'SUBMIT_EVALUASI', skor, benar, totalSoal: total }, '*');
-    }
-    window.addEventListener('message', (e) => {
-      if (e.data && e.data.type === 'REQUEST_SUBMIT') hitungDanKirim();
-    });
-  <\/script>
-</body>
-</html>`;
-      updateCharCount();
-      showToast('Contoh template soal HTML dimuat.');
+    ];
+
+    let urutanSoal = [...SOAL_DATA];
+    let opsiAcakMap = {};
+    let jawabanTerpilih = {};
+    let indexAktif = 0;
+    let sisaDetik = 30 * 60;
+    let timerInterval = null;
+    let sudahSubmit = false;
+
+    function initOpsiMap(acak = false) {
+      opsiAcakMap = {};
+      SOAL_DATA.forEach(item => {
+        const keys = ["A", "B", "C", "D"];
+        if (acak) {
+          for (let i = keys.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [keys[i], keys[j]] = [keys[j], keys[i]];
+          }
+        }
+        opsiAcakMap[item.no] = keys;
+      });
     }
 
-    async function loadNilai() {
-      const tbody = document.getElementById('tbodyNilai');
-      tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-xs text-[#78716C]">Memuat data...</td></tr>';
-      const json = await callGAS({ action: 'getNilai', password: appState.adminPass });
-      if (json.status === 'success') {
-        appState.nilaiData = json.data;
-        if (!json.data.length) {
-          tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-xs text-[#78716C]">Belum ada data nilai.</td></tr>';
+    function renderNavigasi() {
+      const navGrid = document.getElementById("navGrid");
+      navGrid.innerHTML = "";
+
+      urutanSoal.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-btn";
+        btn.textContent = idx + 1;
+        btn.title = jawabanTerpilih[item.no]
+          ? `Soal ${idx + 1}: Sudah dijawab`
+          : `Soal ${idx + 1}: Belum dijawab`;
+
+        if (jawabanTerpilih[item.no]) {
+          btn.classList.add("answered");
+        }
+        if (idx === indexAktif) {
+          btn.classList.add("current");
+        }
+
+        btn.addEventListener("click", () => {
+          indexAktif = idx;
+          renderSoalAktif();
+          renderNavigasi();
+        });
+
+        navGrid.appendChild(btn);
+      });
+    }
+
+    function renderSoalAktif() {
+      const stage = document.getElementById("soalStage");
+      stage.innerHTML = "";
+
+      const item = urutanSoal[indexAktif];
+      const card = document.createElement("div");
+      card.className = "q-card";
+      card.id = `q-card-${item.no}`;
+
+      const meta = document.createElement("div");
+      meta.className = "q-meta";
+      meta.textContent = `Soal ${indexAktif + 1} dari ${urutanSoal.length} (Butir #${item.no}) • ${item.materi}`;
+      card.appendChild(meta);
+
+      const p = document.createElement("p");
+      p.className = "q-text";
+      p.textContent = `${indexAktif + 1}. ${item.q}`;
+      card.appendChild(p);
+
+      const userAns = jawabanTerpilih[item.no] || null;
+      const orderKeys = opsiAcakMap[item.no] || ["A", "B", "C", "D"];
+
+      orderKeys.forEach((origKey, optIdx) => {
+        const displayLabel = ["A", "B", "C", "D"][optIdx];
+        const labelEl = document.createElement("label");
+        labelEl.className = "option";
+        labelEl.dataset.origKey = origKey;
+
+        if (sudahSubmit) {
+          if (origKey === item.ans) {
+            labelEl.classList.add("correct-opt");
+          } else if (userAns && origKey === userAns && userAns !== item.ans) {
+            labelEl.classList.add("wrong-opt");
+          }
+        }
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `soal_${item.no}`;
+        radio.value = origKey;
+        radio.checked = userAns === origKey;
+        radio.disabled = sudahSubmit;
+
+        radio.addEventListener("change", () => {
+          jawabanTerpilih[item.no] = origKey;
+          updateProgress();
+          renderNavigasi();
+        });
+
+        const span = document.createElement("span");
+        span.innerHTML = `<strong>${displayLabel}.</strong> ${item.opts[origKey]}`;
+
+        labelEl.appendChild(radio);
+        labelEl.appendChild(span);
+        card.appendChild(labelEl);
+      });
+
+      const bahasan = document.createElement("div");
+      bahasan.className = "pembahasan" + (sudahSubmit ? " show" : "");
+      bahasan.id = `bahasan-${item.no}`;
+      bahasan.innerHTML = `<strong>Kunci Jawaban: ${item.ans}</strong><br/>${item.bahasan}`;
+      card.appendChild(bahasan);
+
+      const stepNav = document.createElement("div");
+      stepNav.className = "step-nav";
+
+      const btnPrev = document.createElement("button");
+      btnPrev.type = "button";
+      btnPrev.className = "btn-outline";
+      btnPrev.textContent = "← Sebelumnya";
+      btnPrev.disabled = indexAktif === 0;
+      btnPrev.addEventListener("click", () => {
+        if (indexAktif > 0) {
+          indexAktif--;
+          renderSoalAktif();
+          renderNavigasi();
+        }
+      });
+
+      const btnNext = document.createElement("button");
+      btnNext.type = "button";
+      btnNext.className = "btn-primary";
+      btnNext.textContent = "Berikutnya →";
+      btnNext.disabled = indexAktif === urutanSoal.length - 1;
+      btnNext.addEventListener("click", () => {
+        if (indexAktif < urutanSoal.length - 1) {
+          indexAktif++;
+          renderSoalAktif();
+          renderNavigasi();
+        }
+      });
+
+      stepNav.appendChild(btnPrev);
+      stepNav.appendChild(btnNext);
+      card.appendChild(stepNav);
+
+      stage.appendChild(card);
+    }
+
+    function updateProgress() {
+      const dijawab = Object.keys(jawabanTerpilih).length;
+      const belum = SOAL_DATA.length - dijawab;
+      document.getElementById("progressText").textContent =
+        `Terjawab: ${dijawab} dari ${SOAL_DATA.length} soal • Belum terjawab: ${belum}`;
+    }
+
+    function mulaiTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (sudahSubmit) {
+          clearInterval(timerInterval);
           return;
         }
-        tbody.innerHTML = json.data.map(r => `
-          <tr class="hover:bg-[#FAF8F3]">
-            <td class="p-3.5 whitespace-nowrap font-mono text-xs text-[#57534E]">${r.timestamp}</td>
-            <td class="p-3.5 font-semibold text-[#18181B]">${r.nama}</td>
-            <td class="p-3.5 font-mono text-xs text-[#57534E]">${r.nip}</td>
-            <td class="p-3.5 text-xs text-[#57534E]">${r.instansi}</td>
-            <td class="p-3.5 font-mono font-semibold text-[#0F2942] text-right">${r.skor}</td>
-            <td class="p-3.5 font-mono text-xs text-[#57534E] text-right">${r.benar}/${r.total}</td>
-          </tr>
-        `).join('');
-      } else {
-        showToast(json.message, true);
-      }
+        sisaDetik--;
+        if (sisaDetik <= 0) {
+          sisaDetik = 0;
+          clearInterval(timerInterval);
+          alert("Waktu 30 menit telah habis. Jawaban Anda akan dinilai otomatis.");
+          prosesSelesaiDanKirim(true);
+        }
+        const m = String(Math.floor(sisaDetik / 60)).padStart(2, "0");
+        const s = String(sisaDetik % 60).padStart(2, "0");
+        document.getElementById("timerBox").textContent = `Sisa Waktu: ${m}:${s}`;
+      }, 1000);
     }
 
-    function downloadCSV() {
-      if (!appState.nilaiData.length) {
-        showToast('Tidak ada data nilai untuk diunduh.', true);
+    function getKategori(nilai) {
+      if (nilai >= 86) {
+        return {
+          label: "Sangat Baik",
+          desc: "Siap menjadi penggerak/mentor KBC di madrasah."
+        };
+      }
+      if (nilai >= 71) {
+        return {
+          label: "Baik",
+          desc: "Memahami konsep dan implementasi KBC."
+        };
+      }
+      if (nilai >= 56) {
+        return {
+          label: "Cukup",
+          desc: "Memerlukan pendampingan khusus pada sesi workshop LK & OJT."
+        };
+      }
+      return {
+        label: "Perlu Bimbingan Intensif",
+        desc: "Perlu penguatan mendasar pada konsep dan praktik KBC."
+      };
+    }
+
+    async function kirimKeGasSheets(payload) {
+      const statusEl = document.getElementById("saveStatus");
+
+      if (!GAS_URL || GAS_URL.includes("GANTI_DENGAN_DEPLOYMENT_ID_ANDA")) {
+        statusEl.textContent = "GAS_URL belum diisi. Silakan masukkan URL Web App Google Apps Script Anda.";
         return;
       }
-      const headers = ['Waktu', 'Nama', 'NIP', 'Instansi', 'Jenis Pelatihan', 'Mata Pelatihan', 'Skor', 'Benar', 'Total Soal'];
-      const rows = appState.nilaiData.map(r => [
-        r.timestamp, r.nama, `'${r.nip}`, r.instansi, r.jenis, r.mata, r.skor, r.benar, r.total
-      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
-      const csv = [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Rekap_Nilai_Evaluasi_${new Date().toISOString().slice(0,10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
+
+      statusEl.textContent = `Mengirim hasil ${payload.jenisTes} ke Google Sheets...`;
+
+      try {
+        await fetch(GAS_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload)
+        });
+        statusEl.textContent = `Hasil ${payload.jenisTes} (Skor: ${payload.skor}) berhasil dikirim ke Google Sheets.`;
+      } catch (err) {
+        statusEl.textContent = "Gagal mengirim ke Google Sheets: " + (err && err.message ? err.message : err);
+      }
     }
 
-    initApp();
-  </script>
-</body>
-</html>
+    function prosesSelesaiDanKirim(auto = false) {
+      const nama = document.getElementById("namaLengkap").value.trim();
+      const madrasah = document.getElementById("asalMadrasah").value.trim();
+      const mapel = document.getElementById("mataPelajaran").value.trim();
+      const kabKota = document.getElementById("kabKota").value.trim();
+      const nip = document.getElementById("nipNpk").value.trim();
+      const jenisRaw = (document.getElementById("jenisTes").value || "PRETEST").toUpperCase();
+      const jenis = jenisRaw === "POSTTEST" ? "POSTTEST" : "PRETEST";
+
+      if (!auto && (!nama || !madrasah || !mapel || !kabKota)) {
+        alert("Mohon lengkapi identitas wajib: Nama Lengkap, Asal Madrasah, Mata Pelajaran, dan Kabupaten/Kota.");
+        return;
+      }
+
+      const belumDijawab = SOAL_DATA.length - Object.keys(jawabanTerpilih).length;
+      if (!auto && belumDijawab > 0) {
+        const lanjut = confirm(`Masih ada ${belumDijawab} soal yang belum dijawab. Tetap selesaikan dan kirim nilai ${jenis}?`);
+        if (!lanjut) return;
+      }
+
+      let benar = 0;
+      SOAL_DATA.forEach(item => {
+        if (jawabanTerpilih[item.no] === item.ans) {
+          benar++;
+        }
+      });
+
+      const nilaiAkhir = benar * 4;
+      const kat = getKategori(nilaiAkhir);
+      sudahSubmit = true;
+
+      document.getElementById("badgeJenisTes").textContent = jenis;
+      document.getElementById("identitasRingkasan").textContent =
+        `${nama || "-"} • Jenis Tes: ${jenis} • NIP/NPK: ${nip || "-"} • Mapel: ${mapel || "-"} • ${madrasah || "-"} (${kabKota || "-"})`;
+      document.getElementById("skorAkhir").textContent = `${nilaiAkhir} / 100 (Benar ${benar} dari ${SOAL_DATA.length})`;
+      document.getElementById("kategoriCapaian").textContent = `Kategori Capaian: ${kat.label}`;
+      document.getElementById("interpretasiCapaian").textContent = kat.desc;
+      document.getElementById("resultBox").classList.add("show");
+      document.getElementById("
